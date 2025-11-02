@@ -1,4 +1,4 @@
-package com.tp.contenedores.ruta.domain.models;
+package com.tp.contenedores.domain.models;
 
 import lombok.Data;
 

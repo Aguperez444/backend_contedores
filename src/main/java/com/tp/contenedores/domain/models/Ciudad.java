@@ -1,4 +1,4 @@
-package com.tp.contenedores.ruta.domain.models;
+package com.tp.contenedores.domain.models;
 
 import lombok.Data;
 
@@ -7,5 +7,5 @@ public class Ciudad {
     private Integer ciudadId;
     private String nombre;
     private String codigoPostal;
-    private Integer provinciaId;
+    private Provincia provincia;
 }
