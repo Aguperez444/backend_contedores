@@ -7,6 +7,7 @@ import com.tp.contenedores.infrastructure.database.JPAHibernate.mappers.UsuarioM
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.PersistenceContext;
 import jakarta.transaction.Transactional;
+import org.springframework.stereotype.Component;
 import org.springframework.stereotype.Repository;
 
 import java.util.List;
@@ -15,6 +16,7 @@ import java.util.stream.Collectors;
 
 @Repository
 @Transactional
+@Component
 public class UsuarioRepositoryImpl implements IUsuarioRepository {
 
     @PersistenceContext
@@ -27,16 +29,18 @@ public class UsuarioRepositoryImpl implements IUsuarioRepository {
     }
 
     @Override
-    public Optional<Usuario> findByNombre(String nombre) {
+    public List<Usuario> findByNombre(String nombre) {
         var query = em.createQuery("""
                 SELECT u FROM UsuarioORM u
-                WHERE u.nombreUsuario = :nombre
+                WHERE LOWER(u.nombreUsuario) LIKE LOWER(CONCAT('%', :nombre, '%'))
                 """, UsuarioORM.class);
         query.setParameter("nombre", nombre);
+
         List<UsuarioORM> result = query.getResultList();
-        return result.isEmpty()
-                ? Optional.empty()
-                : Optional.of(UsuarioMapper.toDomain(result.getFirst()));
+
+        return result.stream()
+                .map(UsuarioMapper::toDomain)
+                .collect(Collectors.toList());
     }
 
     @Override
