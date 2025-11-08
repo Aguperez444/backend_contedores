@@ -27,9 +27,8 @@ public class SecurityConfig {
         http
                 .csrf(csrf -> csrf.disable()) // Borrar luego de desarrollar
                 .authorizeHttpRequests(auth -> auth
-                        .requestMatchers("test/public/**").permitAll()
                         .requestMatchers("test/admin/**").hasRole("ADMIN")
-                        .anyRequest().authenticated()
+                        .anyRequest().permitAll()
                 )
                 .oauth2ResourceServer(oauth2 -> oauth2
                         .jwt(jwt -> jwt.jwtAuthenticationConverter(jwtAuthConverter))

@@ -29,4 +29,6 @@ public class UserController {
     public List<Usuario> searchByNombre(@RequestParam String nombre) {
         return queryUsuarios.getByName(nombre); // implementa la búsqueda (ideal: ignore case, contains)
     }
+
+
 }
