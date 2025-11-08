@@ -14,9 +14,8 @@ import java.util.List;
 import java.util.Optional;
 import java.util.stream.Collectors;
 
-@Repository
+@Repository // Eliminé component porque repository ya es un estereotipo de component
 @Transactional
-@Component
 public class UsuarioRepositoryImpl implements IUsuarioRepository {
 
     @PersistenceContext

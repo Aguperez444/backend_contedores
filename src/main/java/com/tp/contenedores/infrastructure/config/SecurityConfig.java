@@ -1,9 +1,14 @@
 package com.tp.contenedores.infrastructure.config;
 
+import com.tp.contenedores.infrastructure.security.KeycloakRoleConverter;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.core.convert.converter.Converter;
+import org.springframework.security.authentication.AbstractAuthenticationToken;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configurers.AbstractHttpConfigurer;
+import org.springframework.security.oauth2.jwt.Jwt;
+import org.springframework.security.oauth2.server.resource.authentication.JwtAuthenticationConverter;
 import org.springframework.security.web.SecurityFilterChain;
 
 @Configuration
@@ -15,13 +20,20 @@ public class SecurityConfig {
 
     @Bean
     public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
+
+        JwtAuthenticationConverter jwtAuthConverter = new JwtAuthenticationConverter();
+        jwtAuthConverter.setJwtGrantedAuthoritiesConverter(new KeycloakRoleConverter());
+
         http
-                .csrf(AbstractHttpConfigurer::disable) // desactiva CSRF (no recomendado en producción)
+                .csrf(csrf -> csrf.disable()) // Borrar luego de desarrollar
                 .authorizeHttpRequests(auth -> auth
-                        .anyRequest().permitAll() // permite todo sin login
+                        .requestMatchers("test/public/**").permitAll()
+                        .requestMatchers("test/admin/**").hasRole("ADMIN")
+                        .anyRequest().authenticated()
                 )
-                .formLogin(AbstractHttpConfigurer::disable) // desactiva el form de login
-                .httpBasic(AbstractHttpConfigurer::disable); // desactiva autenticación básica
+                .oauth2ResourceServer(oauth2 -> oauth2
+                        .jwt(jwt -> jwt.jwtAuthenticationConverter(jwtAuthConverter))
+                );
         return http.build();
     }
 }
