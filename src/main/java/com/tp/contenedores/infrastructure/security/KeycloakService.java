@@ -20,10 +20,9 @@ public class KeycloakService {
         String url = "http://localhost:8080/realms/TPBackend/protocol/openid-connect/token";
 
         MultiValueMap<String, String> body = new LinkedMultiValueMap<>();
-        body.add("grant_type", "password");
-        body.add("client_id", "admin-cli");
-        body.add("username", "vox"); // usuario admin de Keycloak
-        body.add("password", "1234"); // clave de admin
+        body.add("grant_type", "client_credentials");
+        body.add("client_id", "backend-spring");
+        body.add("client_secret", "X9Vhffu47idMZaJSBAQ2rNFT5iicF3oh");
 
         Map<String, Object> response = restTemplate.postForObject(url, body, Map.class);
 

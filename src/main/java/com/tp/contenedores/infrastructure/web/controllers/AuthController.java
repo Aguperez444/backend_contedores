@@ -1,10 +1,10 @@
 package com.tp.contenedores.infrastructure.web.controllers;
 
 import com.tp.contenedores.infrastructure.security.KeycloakService;
-import org.springframework.http.HttpEntity;
-import org.springframework.http.HttpHeaders;
-import org.springframework.http.ResponseEntity;
+import com.tp.contenedores.infrastructure.security.RegisterDTO;
+import org.springframework.http.*;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.client.HttpClientErrorException;
 import org.springframework.web.client.RestTemplate;
 import org.springframework.util.LinkedMultiValueMap;
 import org.springframework.util.MultiValueMap;
@@ -43,33 +43,69 @@ public class AuthController {
     }
 
     @PostMapping("/register")
-    public ResponseEntity<String> register(@RequestParam String username, @RequestParam String password){
+    public ResponseEntity<Map<String, String>> register(@RequestBody RegisterDTO registerDTO) {
 
-        String token = keycloakService.getAdminToken();
+        try {
+            String username = registerDTO.getUsername();
+            String password = registerDTO.getPassword();
+            String token = keycloakService.getAdminToken();
 
-        String url = "http://localhost:8080/admin/realms/TPBackend/users";
+            if (token == null || token.isEmpty()) {
+                return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
+                        .body(Map.of("error", "No se pudo obtener el token de administrador"));
+            }
 
-        Map<String, Object> user = new HashMap<>();
-        user.put("username", username);
-        user.put("enabled", true);
+            String url = "http://localhost:8080/admin/realms/TPBackend/users";
 
-        Map<String, Object> cred = new HashMap<>();
-        cred.put("type", "password");
-        cred.put("value", password);
-        cred.put("temporary", false);
-        List<Map<String, Object>> credentials = new ArrayList<>();
-        credentials.add(cred);
-        user.put("credentials", credentials);
+            Map<String, Object> user = new HashMap<>();
+            user.put("username", username);
+            user.put("enabled", true);
+            user.put("emailVerified", true);
 
-        HttpHeaders headers = new HttpHeaders();
-        headers.set("Authorization", "Bearer " + token);
-        headers.set("Content-Type", "application/json");
+            Map<String, Object> cred = new HashMap<>();
+            cred.put("type", "password");
+            cred.put("value", password);
+            cred.put("temporary", false);
+            List<Map<String, Object>> credentials = new ArrayList<>();
+            credentials.add(cred);
+            user.put("credentials", credentials);
 
-        HttpEntity<Map<String, Object>> request = new HttpEntity<>(user, headers);
+            HttpHeaders headers = new HttpHeaders();
+            headers.set("Authorization", "Bearer " + token);
+            headers.setContentType(MediaType.APPLICATION_JSON);
 
-        ResponseEntity<String> response = restTemplate.postForEntity(url, request, String.class);
+            HttpEntity<Map<String, Object>> request = new HttpEntity<>(user, headers);
 
-        return ResponseEntity.status(response.getStatusCode()).body("Usuario creado");
+            ResponseEntity<String> response = restTemplate.postForEntity(url, request, String.class);
+
+            if (response.getStatusCode().is2xxSuccessful()) {
+                return ResponseEntity.status(HttpStatus.CREATED)
+                        .body(Map.of("message", "Usuario creado exitosamente", "username", username));
+            } else {
+                return ResponseEntity.status(response.getStatusCode())
+                        .body(Map.of("error", "Error al crear usuario"));
+            }
+
+        } catch (HttpClientErrorException.Forbidden e) {
+            return ResponseEntity.status(HttpStatus.FORBIDDEN)
+                    .body(Map.of(
+                            "error", "Permisos insuficientes para crear usuarios",
+                            "details", "El token de administrador no tiene los permisos necesarios. " +
+                                    "Verifica que el cliente tenga el rol 'manage-users' en el realm TPBackend"
+                    ));
+        } catch (HttpClientErrorException e) {
+            return ResponseEntity.status(e.getStatusCode())
+                    .body(Map.of(
+                            "error", "Error de Keycloak",
+                            "details", e.getResponseBodyAsString()
+                    ));
+        } catch (Exception e) {
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
+                    .body(Map.of(
+                            "error", "Error interno al crear usuario",
+                            "details", e.getMessage()
+                    ));
+        }
+
     }
-
 }
