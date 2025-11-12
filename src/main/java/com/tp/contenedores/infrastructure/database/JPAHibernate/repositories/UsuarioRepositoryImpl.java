@@ -52,7 +52,7 @@ public class UsuarioRepositoryImpl implements IUsuarioRepository {
 
     @Override
     public Usuario createNew(Usuario usuario) {
-        var orm = UsuarioMapper.toORM(usuario);
+        UsuarioORM orm = UsuarioMapper.toORM(usuario);
         em.persist(orm);
         em.flush();
         return UsuarioMapper.toDomain(orm);

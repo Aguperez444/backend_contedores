@@ -27,7 +27,7 @@ public class DepositoRepositoryImpl implements IDepositoRepository {
 
     @Override
     public Deposito createNew(Deposito deposito) {
-        var orm = DepositoMapper.toORM(deposito);
+        DepositoORM orm = DepositoMapper.toORM(deposito);
         em.persist(orm);
         em.flush();
         return DepositoMapper.toDomain(orm);
@@ -35,7 +35,7 @@ public class DepositoRepositoryImpl implements IDepositoRepository {
 
     @Override
     public Deposito update(Deposito deposito) {
-        var orm = DepositoMapper.toORM(deposito);
+        DepositoORM orm = DepositoMapper.toORM(deposito);
         em.merge(orm);
         em.flush();
         return DepositoMapper.toDomain(orm);
@@ -43,7 +43,7 @@ public class DepositoRepositoryImpl implements IDepositoRepository {
 
     @Override
     public void delete(Deposito deposito) {
-        var orm = DepositoMapper.toORM(deposito);
+        DepositoORM orm = DepositoMapper.toORM(deposito);
         em.remove(orm);
         em.flush();
     }

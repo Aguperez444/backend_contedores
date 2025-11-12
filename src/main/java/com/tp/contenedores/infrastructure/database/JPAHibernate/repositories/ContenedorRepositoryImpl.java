@@ -29,7 +29,7 @@ public class ContenedorRepositoryImpl implements IContenedorRepository {
 
     @Override
     public Contenedor createNew(Contenedor contenedor) {
-        var orm = ContenedorMapper.toORM(contenedor);
+        ContenedorORM orm = ContenedorMapper.toORM(contenedor);
         em.persist(orm);
         em.flush();
         return ContenedorMapper.toDomain(orm);
@@ -37,7 +37,7 @@ public class ContenedorRepositoryImpl implements IContenedorRepository {
 
     @Override
     public Contenedor update(Contenedor contenedor) {
-        var orm = ContenedorMapper.toORM(contenedor);
+        ContenedorORM orm = ContenedorMapper.toORM(contenedor);
         em.merge(orm);
         em.flush();
         return ContenedorMapper.toDomain(orm);
@@ -45,7 +45,7 @@ public class ContenedorRepositoryImpl implements IContenedorRepository {
 
     @Override
     public void delete(Contenedor contenedor) {
-        var orm = ContenedorMapper.toORM(contenedor);
+        ContenedorORM orm = ContenedorMapper.toORM(contenedor);
         em.remove(orm);
         em.flush();
     }

@@ -24,7 +24,7 @@ public class CiudadRepositoryImpl implements ICiudadRepository {
 
     @Override
     public Ciudad createNew(Ciudad ciudad) {
-        var orm = CiudadMapper.toORM(ciudad);
+        CiudadORM orm = CiudadMapper.toORM(ciudad);
         em.persist(orm);
         em.flush();
         return CiudadMapper.toDomain(orm);

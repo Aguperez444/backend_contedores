@@ -43,7 +43,7 @@ public class ClienteRepositoryImpl implements IClienteRepository {
 
     @Override
     public Cliente createNew(Cliente cliente) {
-        var orm = ClienteMapper.toORM(cliente);
+        ClienteORM orm = ClienteMapper.toORM(cliente);
         em.persist(orm);
         em.flush();
         return ClienteMapper.toDomain(orm);
