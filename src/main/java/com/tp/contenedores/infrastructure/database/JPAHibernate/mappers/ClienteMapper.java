@@ -18,7 +18,8 @@ public class ClienteMapper {
                 clientORM.getTelefono(),
                 CiudadMapper.toDomain(clientORM.getCiudad()),
                 clientORM.getCalle(),
-                clientORM.getAltura()
+                clientORM.getAltura(),
+                clientORM.getUserId()
         );
     }
 
@@ -32,7 +33,8 @@ public class ClienteMapper {
                 cliente.getTelefono(),
                 CiudadMapper.toORM(cliente.getCiudad()),
                 cliente.getCalle(),
-                cliente.getAltura()
+                cliente.getAltura(),
+                cliente.getUserId()
         );
     }
 }

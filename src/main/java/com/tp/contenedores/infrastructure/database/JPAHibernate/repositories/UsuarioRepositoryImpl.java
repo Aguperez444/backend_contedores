@@ -7,14 +7,13 @@ import com.tp.contenedores.infrastructure.database.JPAHibernate.mappers.UsuarioM
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.PersistenceContext;
 import jakarta.transaction.Transactional;
-import org.springframework.stereotype.Component;
 import org.springframework.stereotype.Repository;
 
 import java.util.List;
 import java.util.Optional;
 import java.util.stream.Collectors;
 
-@Repository // Eliminé component porque repository ya es un estereotipo de component
+@Repository
 @Transactional
 public class UsuarioRepositoryImpl implements IUsuarioRepository {
 
@@ -22,7 +21,7 @@ public class UsuarioRepositoryImpl implements IUsuarioRepository {
     private EntityManager em;
 
     @Override
-    public Optional<Usuario> findById(Long id) {
+    public Optional<Usuario> findById(Integer id) {
         UsuarioORM orm = em.find(UsuarioORM.class, id);
         return Optional.ofNullable(orm).map(UsuarioMapper::toDomain);
     }

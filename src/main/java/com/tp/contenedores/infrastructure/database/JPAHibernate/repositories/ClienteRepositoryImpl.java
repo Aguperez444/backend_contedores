@@ -21,7 +21,7 @@ public class ClienteRepositoryImpl implements IClienteRepository {
     private EntityManager em;
 
     @Override
-    public Optional<Cliente> findById(Long id) {
+    public Optional<Cliente> findById(Integer id) {
         ClienteORM orm = em.find(ClienteORM.class, id);
         return Optional.ofNullable(orm).map(ClienteMapper::toDomain);
     }

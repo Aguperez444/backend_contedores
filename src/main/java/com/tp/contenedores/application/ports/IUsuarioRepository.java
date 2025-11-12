@@ -4,7 +4,7 @@ import java.util.Optional;
 import java.util.List;
 
 public interface IUsuarioRepository {
-    Optional<Usuario> findById(Long id);
+    Optional<Usuario> findById(Integer id);
     List<Usuario> findByNombre(String nombre);
     Usuario createNew(Usuario usuario);
     List<Usuario> findAll();
