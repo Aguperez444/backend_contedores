@@ -27,8 +27,7 @@ public class ContenedorORM {
     @Column(name = "volumen_lts")
     private double volumenLts;
 
-    @OneToMany(mappedBy = "contenedor")
-    @JoinColumn(name = "cambio_estado_contenedor_id", nullable = false)
+    @OneToMany(cascade = CascadeType.ALL, orphanRemoval = true)
+    @JoinColumn(name = "contenedor_id", nullable = false)
     private List<CambioEstadoContenedorORM> cambioEstadoContenedor;
-
 }

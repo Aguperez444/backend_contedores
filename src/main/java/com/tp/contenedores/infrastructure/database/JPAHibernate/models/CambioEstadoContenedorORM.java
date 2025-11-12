@@ -30,4 +30,5 @@ public class CambioEstadoContenedorORM {
     @JoinColumn(name = "estado_contenedor_id", nullable = false)
     private EstadoContenedorORM estadoContenedor;
 
+
 }
