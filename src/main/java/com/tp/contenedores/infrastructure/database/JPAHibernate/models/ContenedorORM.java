@@ -12,7 +12,6 @@ import java.util.List;
 @NoArgsConstructor
 @Entity
 @Table(name = "contenedor")
-@Inheritance(strategy = InheritanceType.JOINED)
 public class ContenedorORM {
 
     @Id

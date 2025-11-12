@@ -7,9 +7,9 @@ import java.util.Optional;
 
 public interface ICamionRepository {
     Optional<Camion> findById(Integer id);
-    Camion createNew(Camion cambioEstadoContenedor);
-    Camion update(Camion cambioEstadoContenedor);
-    void delete(Camion cambioEstadoContenedor);
+    Camion createNew(Camion camion);
+    Camion update(Camion camion);
+    void delete(Camion camion);
     List<Camion> findAll();
 
 }

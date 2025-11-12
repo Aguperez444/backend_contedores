@@ -10,7 +10,6 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor
 @Entity
 @Table(name = "camion")
-@Inheritance(strategy = InheritanceType.JOINED)
 public class CamionORM {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)

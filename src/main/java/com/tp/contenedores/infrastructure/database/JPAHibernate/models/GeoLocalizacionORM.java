@@ -10,7 +10,6 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor
 @Entity
 @Table(name = "geolocalizacion")
-@Inheritance(strategy = InheritanceType.JOINED)
 public class GeoLocalizacionORM {
 
     @Id

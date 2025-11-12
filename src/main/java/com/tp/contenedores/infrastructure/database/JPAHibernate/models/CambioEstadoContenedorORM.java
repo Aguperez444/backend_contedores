@@ -12,7 +12,6 @@ import java.util.Date;
 @NoArgsConstructor
 @Entity
 @Table(name = "cambio_estado_contenedor")
-@Inheritance(strategy = InheritanceType.JOINED)
 public class CambioEstadoContenedorORM {
 
     @Id

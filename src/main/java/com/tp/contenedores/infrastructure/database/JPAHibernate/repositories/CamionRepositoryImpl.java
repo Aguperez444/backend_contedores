@@ -2,18 +2,19 @@ package com.tp.contenedores.infrastructure.database.JPAHibernate.repositories;
 
 import com.tp.contenedores.application.ports.ICamionRepository;
 import com.tp.contenedores.domain.models.Camion;
-import com.tp.contenedores.domain.models.Deposito;
 import com.tp.contenedores.infrastructure.database.JPAHibernate.mappers.CamionMapper;
-import com.tp.contenedores.infrastructure.database.JPAHibernate.mappers.DepositoMapper;
 import com.tp.contenedores.infrastructure.database.JPAHibernate.models.CamionORM;
-import com.tp.contenedores.infrastructure.database.JPAHibernate.models.DepositoORM;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.PersistenceContext;
+import jakarta.transaction.Transactional;
+import org.springframework.stereotype.Repository;
 
 import java.util.List;
 import java.util.Optional;
 import java.util.stream.Collectors;
 
+@Repository
+@Transactional
 public class CamionRepositoryImpl implements ICamionRepository {
     @PersistenceContext
     private EntityManager em;
