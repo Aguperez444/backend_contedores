@@ -14,4 +14,5 @@ public class Cliente {
     private Ciudad ciudad;
     private String calle;
     private String Altura;
+    private String userId;
 }

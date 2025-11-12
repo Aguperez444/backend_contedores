@@ -1,6 +1,5 @@
 package com.tp.contenedores.infrastructure.database.JPAHibernate.models;
 
-import com.tp.contenedores.domain.models.CambioEstadoContenedor;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Data;

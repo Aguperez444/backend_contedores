@@ -1,21 +1,31 @@
 package com.tp.contenedores.application.useCases;
 
+import com.tp.contenedores.application.ports.ICiudadRepository;
 import com.tp.contenedores.application.ports.IClienteRepository;
 import com.tp.contenedores.domain.models.Ciudad;
 import com.tp.contenedores.domain.models.Cliente;
 import org.springframework.stereotype.Service;
 
+import java.util.Optional;
+
 @Service
 public class CreateCliente {
     private final IClienteRepository clienteRepository;
+    private final ICiudadRepository ciudadRepository;
 
-    public CreateCliente(IClienteRepository clienteRepository) {
+    public CreateCliente(IClienteRepository clienteRepository, ICiudadRepository ciudadRepository) {
         this.clienteRepository = clienteRepository;
+        this.ciudadRepository = ciudadRepository;
     }
 
-    public Cliente execute(String nombre, String apellido, String email, String telefono, Ciudad ciudad, String calle, String altura, String userId) {
+    public Cliente execute(String nombre, String apellido, String email, String telefono, Integer ciudadId, String calle, String altura, String userId) throws IllegalArgumentException {
 
-        Cliente cliente = new Cliente(null ,nombre, apellido, email, telefono, ciudad, calle, altura);
+
+        Optional<Ciudad> ciudadOpt = this.ciudadRepository.findById(ciudadId);
+        Ciudad ciudad = ciudadOpt.orElseThrow(() -> new IllegalArgumentException("Ciudad no encontrada con id: " + ciudadId));
+
+        Cliente cliente = new Cliente(null, nombre, apellido, email, telefono, ciudad, calle, altura, userId);
+
         return this.clienteRepository.createNew(cliente);
     }
 }

@@ -38,4 +38,7 @@ public class ClienteORM {
 
     @Column(name = "altura")
     private String Altura;
+
+    @Column(name = "user_id")
+    private String userId;
 }
