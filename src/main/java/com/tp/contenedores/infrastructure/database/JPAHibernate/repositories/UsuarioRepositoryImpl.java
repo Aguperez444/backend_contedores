@@ -53,9 +53,8 @@ public class UsuarioRepositoryImpl implements IUsuarioRepository {
 
     @Override
     public Usuario createNew(Usuario usuario) {
-        var orm = UsuarioMapper.toORM(usuario); // id null → persist genera el id
+        var orm = UsuarioMapper.toORM(usuario);
         em.persist(orm);
-        // flush() opcional si querés asegurarte de obtener el id ya asignado
         em.flush();
         return UsuarioMapper.toDomain(orm);
     }

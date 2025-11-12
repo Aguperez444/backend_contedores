@@ -1,5 +1,10 @@
 package com.tp.contenedores.domain.models;
 
+import lombok.AllArgsConstructor;
+import lombok.Data;
+
+@Data
+@AllArgsConstructor
 public class Cliente {
     private Integer clienteId;
     private String nombre;
