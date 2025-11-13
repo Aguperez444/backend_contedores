@@ -6,7 +6,6 @@ import com.tp.contenedores.domain.models.Camion;
 import com.tp.contenedores.infrastructure.web.DTO.request.CreateCamionRequest;
 import org.springframework.web.bind.annotation.*;
 
-import java.util.List;
 
 @RestController
 @RequestMapping("/api/camion")

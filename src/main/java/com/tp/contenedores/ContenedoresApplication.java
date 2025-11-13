@@ -13,11 +13,4 @@ public class ContenedoresApplication {
         SpringApplication.run(ContenedoresApplication.class, args);
     }
 
-    @Bean
-    public CommandLineRunner demo(UsuarioRepositoryImpl usuarioRepository) {
-        return (args) -> {
-            System.out.println(usuarioRepository.findAll());
-        };
-    }
-
 }
