@@ -1,6 +1,7 @@
 package com.tp.contenedores.application.useCases;
 
 import com.tp.contenedores.application.ports.IContenedorRepository;
+import com.tp.contenedores.domain.exceptions.ContenedorNotFoundException;
 import com.tp.contenedores.domain.models.CambioEstadoContenedor;
 import com.tp.contenedores.domain.models.Contenedor;
 import com.tp.contenedores.infrastructure.database.JPAHibernate.repositories.ContenedorRepositoryImpl;
@@ -22,7 +23,7 @@ public class ConsultarEstadoContenedor {
         //Busco el contenedor
         Optional<Contenedor> contenedor = contenedorRepository.findById(idContenedor);
         if (contenedor.isEmpty()) {
-            throw new IllegalArgumentException("Contenedor no encontrado con ID: " + idContenedor);
+            throw new ContenedorNotFoundException(idContenedor);
         }
         //Busco los cambios de estado del contenedor
         List<CambioEstadoContenedor> cambiosEstado = contenedor.get().getCambioEstadoContenedor();
