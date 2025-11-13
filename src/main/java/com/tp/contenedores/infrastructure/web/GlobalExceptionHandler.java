@@ -1,6 +1,8 @@
 package com.tp.contenedores.infrastructure.web;
 
 import com.tp.contenedores.domain.exceptions.NotFoundException;
+import com.tp.contenedores.domain.exceptions.NothingToUpdateException;
+import com.tp.contenedores.domain.exceptions.NullIdException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -21,5 +23,24 @@ public class GlobalExceptionHandler {
         ));
     }
 
+    @ExceptionHandler(NothingToUpdateException.class)
+    public ResponseEntity<Map<String, Object>> handleNotFoundException(NothingToUpdateException ex) {
+        return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(Map.of(
+                "timestamp", LocalDateTime.now(),
+                "status", 400,
+                "error", "BAD REQUEST",
+                "message", ex.getMessage()
+        ));
+    }
+
+    @ExceptionHandler(NullIdException.class)
+    public ResponseEntity<Map<String, Object>> handleNotFoundException(NullIdException ex) {
+        return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(Map.of(
+                "timestamp", LocalDateTime.now(),
+                "status", 400,
+                "error", "BAD REQUEST",
+                "message", ex.getMessage()
+        ));
+    }
 
 }
