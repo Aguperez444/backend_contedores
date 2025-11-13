@@ -35,7 +35,7 @@ public class AuthController {
         MultiValueMap<String, String> body = new LinkedMultiValueMap<>();
         body.add("grant_type", "password");
         body.add("client_id", "backend-spring");
-        body.add("client_secret", "X9Vhffu47idMZaJSBAQ2rNFT5iicF3oh");
+        body.add("client_secret", "ZNZzkNfP8Ewwpt1lLJVQvx72NUwXmL02");
         body.add("username", username);
         body.add("password", password);
 

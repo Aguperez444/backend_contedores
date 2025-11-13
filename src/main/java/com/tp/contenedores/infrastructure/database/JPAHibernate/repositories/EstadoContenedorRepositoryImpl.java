@@ -15,7 +15,7 @@ import java.util.stream.Collectors;
 
 @Repository
 @Transactional
-public class EstadoContenedorImpl implements IEstadoContenedorRepository {
+public class EstadoContenedorRepositoryImpl implements IEstadoContenedorRepository {
 
     @PersistenceContext
     private EntityManager em;

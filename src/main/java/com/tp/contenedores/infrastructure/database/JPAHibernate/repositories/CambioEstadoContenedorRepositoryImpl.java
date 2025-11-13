@@ -74,4 +74,5 @@ public class CambioEstadoContenedorRepositoryImpl implements ICambioEstadoConten
                 .map(CambioEstadoContenedorMapper::toDomain)
                 .collect(Collectors.toList());
     }
+
 }
