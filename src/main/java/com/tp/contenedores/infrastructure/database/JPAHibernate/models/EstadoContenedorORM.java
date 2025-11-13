@@ -10,7 +10,6 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor
 @Entity
 @Table(name = "estado_contenedor")
-@Inheritance(strategy = InheritanceType.JOINED)
 public class EstadoContenedorORM {
 
     @Id

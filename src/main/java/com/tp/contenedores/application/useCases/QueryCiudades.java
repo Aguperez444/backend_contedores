@@ -16,7 +16,7 @@ public class QueryCiudades {
         this.ciudadRepository = ciudadRepository;
     }
 
-    @Transactional(readOnly = false)
+    @Transactional(readOnly = true)
     public List<Ciudad> getAll() {
         return ciudadRepository.findAll();
     }

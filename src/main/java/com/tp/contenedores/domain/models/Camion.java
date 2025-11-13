@@ -1,8 +1,10 @@
 package com.tp.contenedores.domain.models;
 
+import lombok.AllArgsConstructor;
 import lombok.Data;
 
 @Data
+@AllArgsConstructor
 public class Camion {
     private Integer camionId;
     private TipoCamion tipoCamion;

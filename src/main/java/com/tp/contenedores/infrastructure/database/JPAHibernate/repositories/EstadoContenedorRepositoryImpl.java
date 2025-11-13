@@ -43,7 +43,7 @@ public class EstadoContenedorRepositoryImpl implements IEstadoContenedorReposito
 
     @Override
     public EstadoContenedor createNew(EstadoContenedor estadoContenedor) {
-        var orm = EstadoContenedorMapper.toORM(estadoContenedor);
+        EstadoContenedorORM orm = EstadoContenedorMapper.toORM(estadoContenedor);
         em.persist(orm);
         em.flush();
         return EstadoContenedorMapper.toDomain(orm);
@@ -51,7 +51,7 @@ public class EstadoContenedorRepositoryImpl implements IEstadoContenedorReposito
 
     @Override
     public EstadoContenedor update(EstadoContenedor estadoContenedor) {
-        var orm = EstadoContenedorMapper.toORM(estadoContenedor);
+        EstadoContenedorORM orm = EstadoContenedorMapper.toORM(estadoContenedor);
         em.merge(orm);
         em.flush();
         return EstadoContenedorMapper.toDomain(orm);
@@ -59,7 +59,7 @@ public class EstadoContenedorRepositoryImpl implements IEstadoContenedorReposito
 
     @Override
     public void delete(EstadoContenedor estadoContenedor) {
-        var orm = EstadoContenedorMapper.toORM(estadoContenedor);
+        EstadoContenedorORM orm = EstadoContenedorMapper.toORM(estadoContenedor);
         em.remove(orm);
         em.flush();
     }

@@ -31,8 +31,8 @@ public class CambioEstadoContenedorRepositoryImpl implements ICambioEstadoConten
     @Override
     public List<CambioEstadoContenedor> findByEstadoContenedor(EstadoContenedor estadoContenedor) {
         var query = em.createQuery("""
-        SELECT ce FROM CambioEstadoContenedorORM ce 
-        WHERE ce.estadoContenedor = :estadoContenedor
+        SELECT ce FROM CambioEstadoContenedorORM ce WHERE
+         ce.estadoContenedor = :estadoContenedor
         """, CambioEstadoContenedorORM.class);
         query.setParameter("estadoContenedor", estadoContenedor);
 
@@ -45,7 +45,7 @@ public class CambioEstadoContenedorRepositoryImpl implements ICambioEstadoConten
 
     @Override
     public CambioEstadoContenedor createNew(CambioEstadoContenedor cambioEstadoContenedor) {
-        var orm = CambioEstadoContenedorMapper.toORM(cambioEstadoContenedor);
+        CambioEstadoContenedorORM orm = CambioEstadoContenedorMapper.toORM(cambioEstadoContenedor);
         em.persist(orm);
         em.flush();
         return CambioEstadoContenedorMapper.toDomain(orm);
@@ -53,7 +53,7 @@ public class CambioEstadoContenedorRepositoryImpl implements ICambioEstadoConten
 
     @Override
     public CambioEstadoContenedor update(CambioEstadoContenedor cambioEstadoContenedor) {
-        var orm = CambioEstadoContenedorMapper.toORM(cambioEstadoContenedor);
+        CambioEstadoContenedorORM orm = CambioEstadoContenedorMapper.toORM(cambioEstadoContenedor);
         em.merge(orm);
         em.flush();
         return CambioEstadoContenedorMapper.toDomain(orm);
@@ -61,7 +61,7 @@ public class CambioEstadoContenedorRepositoryImpl implements ICambioEstadoConten
 
     @Override
     public void delete(CambioEstadoContenedor cambioEstadoContenedor) {
-        var orm = CambioEstadoContenedorMapper.toORM(cambioEstadoContenedor);
+        CambioEstadoContenedorORM orm = CambioEstadoContenedorMapper.toORM(cambioEstadoContenedor);
         em.remove(orm);
         em.flush();
     }
