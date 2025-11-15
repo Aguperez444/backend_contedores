@@ -10,7 +10,7 @@ public interface IContenedorRepository {
     Optional<Contenedor> findById(Integer id);
     Contenedor createNew(Contenedor contenedor);
     Contenedor update(Contenedor contenedor);
-    void delete(Contenedor contenedor);
+    void deleteById(Integer id);
     List<Contenedor> findAll();
 
 }

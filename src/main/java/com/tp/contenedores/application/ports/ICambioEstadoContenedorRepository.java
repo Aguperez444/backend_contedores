@@ -9,7 +9,7 @@ import java.util.Optional;
 public interface ICambioEstadoContenedorRepository {
 
     Optional<CambioEstadoContenedor> findById(Integer id);
-    List<CambioEstadoContenedor> findByEstadoContenedor(EstadoContenedor estadoContenedor);
+    List<CambioEstadoContenedor> findByEstadoContenedor(Integer estadoContenedor);
     CambioEstadoContenedor createNew(CambioEstadoContenedor cambioEstadoContenedor);
     CambioEstadoContenedor update(CambioEstadoContenedor cambioEstadoContenedor);
     void delete(CambioEstadoContenedor cambioEstadoContenedor);

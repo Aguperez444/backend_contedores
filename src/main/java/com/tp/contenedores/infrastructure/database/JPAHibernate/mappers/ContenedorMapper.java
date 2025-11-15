@@ -3,7 +3,9 @@ package com.tp.contenedores.infrastructure.database.JPAHibernate.mappers;
 import com.tp.contenedores.domain.models.Contenedor;
 import com.tp.contenedores.infrastructure.database.JPAHibernate.models.ContenedorORM;
 
+import java.util.ArrayList;
 import java.util.Objects;
+import java.util.stream.Collectors;
 
 public class ContenedorMapper {
     private ContenedorMapper() {}
@@ -16,7 +18,7 @@ public class ContenedorMapper {
                 contenedorORM.getVolumenLts(),
                 contenedorORM.getCambioEstadoContenedor().stream()
                         .map(CambioEstadoContenedorMapper::toDomain)
-                        .toList()
+                        .collect(Collectors.toCollection(ArrayList::new))
         );
     }
 
@@ -28,7 +30,7 @@ public class ContenedorMapper {
                 contenedor.getVolumenLts(),
                 contenedor.getCambioEstadoContenedor().stream()
                         .map(CambioEstadoContenedorMapper::toORM)
-                        .toList()
+                        .collect(Collectors.toCollection(ArrayList::new))
         );
     }
 }

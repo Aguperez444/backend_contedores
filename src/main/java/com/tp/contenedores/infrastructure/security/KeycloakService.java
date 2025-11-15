@@ -22,7 +22,7 @@ public class KeycloakService {
         MultiValueMap<String, String> body = new LinkedMultiValueMap<>();
         body.add("grant_type", "client_credentials");
         body.add("client_id", "backend-spring");
-        body.add("client_secret", "X9Vhffu47idMZaJSBAQ2rNFT5iicF3oh");
+        body.add("client_secret", "ZNZzkNfP8Ewwpt1lLJVQvx72NUwXmL02");
 
         Map<String, Object> response = restTemplate.postForObject(url, body, Map.class);
 
