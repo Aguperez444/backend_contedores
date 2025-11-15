@@ -1,6 +1,5 @@
 package com.tp.contenedores.domain.models;
 
-
 import java.util.Objects;
 
 public enum Provincia {

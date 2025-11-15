@@ -1,6 +1,7 @@
 package com.tp.contenedores.infrastructure.database.JPAHibernate.repositories;
 
 import com.tp.contenedores.application.ports.IContenedorRepository;
+import com.tp.contenedores.domain.exceptions.ContenedorNotFoundException;
 import com.tp.contenedores.domain.models.Contenedor;
 import com.tp.contenedores.infrastructure.database.JPAHibernate.mappers.ContenedorMapper;
 import com.tp.contenedores.infrastructure.database.JPAHibernate.models.ContenedorORM;
@@ -44,8 +45,8 @@ public class ContenedorRepositoryImpl implements IContenedorRepository {
     }
 
     @Override
-    public void delete(Contenedor contenedor) {
-        ContenedorORM orm = ContenedorMapper.toORM(contenedor);
+    public void deleteById(Integer id) {
+        ContenedorORM orm = em.find(ContenedorORM.class, id);
         em.remove(orm);
         em.flush();
     }

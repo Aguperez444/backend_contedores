@@ -1,26 +1,15 @@
 package com.tp.contenedores.infrastructure.database.JPAHibernate.mappers;
 
 import com.tp.contenedores.domain.models.EstadoContenedor;
-import com.tp.contenedores.infrastructure.database.JPAHibernate.models.EstadoContenedorORM;
+import jakarta.persistence.AttributeConverter;
+import jakarta.persistence.Converter;
 
-import java.util.Objects;
-
-public class EstadoContenedorMapper {
-    private EstadoContenedorMapper() {}
-
-    public static EstadoContenedor toDomain(EstadoContenedorORM estadoContenedorORM) {
-        Objects.requireNonNull(estadoContenedorORM, "EstadoContenedorORM es null");
-        return new EstadoContenedor(
-                estadoContenedorORM.getEstadoContenedorId(),
-                estadoContenedorORM.getNombre()
-        );
+@Converter
+public class EstadoContenedorMapper implements AttributeConverter<EstadoContenedor, Integer> {
+    @Override public Integer convertToDatabaseColumn(EstadoContenedor attribute) {
+        return attribute == null ? null : attribute.getId();
     }
-
-    public static EstadoContenedorORM toORM(EstadoContenedor estadoContenedor) {
-        Objects.requireNonNull(estadoContenedor, "EstadoContenedor es null");
-        return new EstadoContenedorORM(
-                estadoContenedor.getEstadoContenedorId(),
-                estadoContenedor.getNombre()
-        );
+    @Override public EstadoContenedor convertToEntityAttribute(Integer dbData) {
+        return EstadoContenedor.fromId(dbData);
     }
 }

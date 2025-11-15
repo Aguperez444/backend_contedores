@@ -15,7 +15,7 @@ public class CambioEstadoContenedorMapper {
                 cambioEstadoContenedorORM.getCambioEstadoContenedorId(),
                 cambioEstadoContenedorORM.getFechaInicio(),
                 cambioEstadoContenedorORM.getFechaFin(),
-                EstadoContenedorMapper.toDomain(cambioEstadoContenedorORM.getEstadoContenedor())
+                cambioEstadoContenedorORM.getEstadoContenedor()
         );
     }
     public static CambioEstadoContenedorORM toORM(CambioEstadoContenedor cambioEstadoContenedor) {
@@ -24,7 +24,7 @@ public class CambioEstadoContenedorMapper {
                 cambioEstadoContenedor.getCambioEstadoContenedorId(),
                 cambioEstadoContenedor.getFechaInicio(),
                 cambioEstadoContenedor.getFechaFin(),
-                EstadoContenedorMapper.toORM(cambioEstadoContenedor.getEstadoContenedor())
+                cambioEstadoContenedor.getEstadoContenedor()
         );
     }
 }

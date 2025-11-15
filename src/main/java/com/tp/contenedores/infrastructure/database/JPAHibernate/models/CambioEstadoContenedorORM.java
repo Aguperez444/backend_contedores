@@ -1,5 +1,7 @@
 package com.tp.contenedores.infrastructure.database.JPAHibernate.models;
 
+import com.tp.contenedores.domain.models.EstadoContenedor;
+import com.tp.contenedores.infrastructure.database.JPAHibernate.mappers.EstadoContenedorMapper;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Data;
@@ -25,9 +27,9 @@ public class CambioEstadoContenedorORM {
     @Column(name = "fecha_fin")
     private Date fechaFin;
 
-    @ManyToOne(fetch = FetchType.EAGER)
-    @JoinColumn(name = "estado_contenedor_id", nullable = false)
-    private EstadoContenedorORM estadoContenedor;
+    @Column(name = "estado_contenedor_id", nullable = false)
+    @Convert(converter = EstadoContenedorMapper.class)
+    private EstadoContenedor estadoContenedor;
 
 
 }

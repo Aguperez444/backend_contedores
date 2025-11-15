@@ -33,7 +33,7 @@ public class ConsultarEstadoContenedor {
                 .findFirst()
                 .orElseThrow(() -> new IllegalStateException("El contenedor no tiene cambios de estado"));
         //Devuelvo el estado
-        return cambioEstadoActual.getEstadoContenedor().getNombre();
+        return cambioEstadoActual.getEstadoContenedor().toString();
     }
 
 }

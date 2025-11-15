@@ -29,7 +29,7 @@ public class CambioEstadoContenedorRepositoryImpl implements ICambioEstadoConten
     }
 
     @Override
-    public List<CambioEstadoContenedor> findByEstadoContenedor(EstadoContenedor estadoContenedor) {
+    public List<CambioEstadoContenedor> findByEstadoContenedor(Integer estadoContenedor) {
         var query = em.createQuery("""
         SELECT ce FROM CambioEstadoContenedorORM ce WHERE
          ce.estadoContenedor = :estadoContenedor
