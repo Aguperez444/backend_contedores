@@ -5,17 +5,15 @@ import com.tp.contenedores.domain.exceptions.NothingToUpdateException;
 import com.tp.contenedores.domain.exceptions.NullIdException;
 import com.tp.contenedores.domain.exceptions.TarifaBaseNotFoundException;
 import com.tp.contenedores.domain.models.TarifaBase;
+import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Service;
 
 import java.util.Optional;
 
 @Service
+@AllArgsConstructor
 public class UpdateTarifaBase {
     private final ITarifaBaseRepository tarifaBaseRepository;
-
-    public UpdateTarifaBase(ITarifaBaseRepository tbr){
-        this.tarifaBaseRepository = tbr;
-    }
 
     public TarifaBase execute(Integer tarifaId, Double costoKm, Double costoLitros, Double costoGestionTramo ){
 

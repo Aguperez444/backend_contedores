@@ -2,16 +2,20 @@ package com.tp.contenedores.infrastructure.web.controllers;
 
 
 import com.tp.contenedores.application.useCases.CreateCamion;
+import com.tp.contenedores.application.useCases.QueryCamion;
 import com.tp.contenedores.domain.models.Camion;
 import com.tp.contenedores.infrastructure.web.DTO.request.CreateCamionRequest;
 import lombok.AllArgsConstructor;
 import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
 
 @AllArgsConstructor
 @RestController
 @RequestMapping("/api/camion")
 public class CamionController {
     private final CreateCamion createCamion;
+    private final QueryCamion queryCamion;
 
     @PostMapping() // POST http://localhost:3000/api/camion
     public Camion createNew(@RequestBody CreateCamionRequest request) {
@@ -28,4 +32,10 @@ public class CamionController {
                 );
 
     }
+
+    @GetMapping()
+    public List<Camion> getAll(){return this.queryCamion.getAll();}
+
+    @GetMapping("/{id}")
+    public Camion findById(@PathVariable Integer id){return this.queryCamion.findById(id);}
 }

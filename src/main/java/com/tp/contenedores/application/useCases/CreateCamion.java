@@ -6,22 +6,20 @@ import com.tp.contenedores.application.ports.ITransportistaRepository;
 import com.tp.contenedores.domain.exceptions.TipoCamionNotFoundException;
 import com.tp.contenedores.domain.exceptions.TransportistaNotFoundException;
 import com.tp.contenedores.domain.models.*;
+import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.Optional;
 
 @Service
+@AllArgsConstructor
 public class CreateCamion {
     private final ICamionRepository camionRepository;
     private final ITipoCamionRepository tipoCamionRepository;
     private final ITransportistaRepository transportistaRepository;
 
-    public CreateCamion(ICamionRepository cr, ITipoCamionRepository tcr, ITransportistaRepository tr){
-        this.camionRepository = cr;
-        this.tipoCamionRepository = tcr;
-        this.transportistaRepository = tr;
-    }
-
+    @Transactional
     public Camion execute(
             Integer tipoCamionId,
             String patente,

@@ -3,16 +3,17 @@ package com.tp.contenedores.application.useCases;
 import com.tp.contenedores.application.ports.ITipoCamionRepository;
 
 import com.tp.contenedores.domain.models.TipoCamion;
+import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 @Service
+@AllArgsConstructor
 public class CreateTipoCamion {
     private final ITipoCamionRepository tipoCamionRepository;
 
-    public CreateTipoCamion(ITipoCamionRepository tcr){
-        this.tipoCamionRepository = tcr;
-    }
 
+    @Transactional
     public TipoCamion execute(
             String descripcion,
             Double capacidadMaxPesoToneladas,
