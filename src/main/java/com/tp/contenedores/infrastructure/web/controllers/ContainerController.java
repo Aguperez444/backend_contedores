@@ -7,7 +7,6 @@ import com.tp.contenedores.application.useCases.UpdateContenedor;
 import com.tp.contenedores.domain.models.Contenedor;
 import com.tp.contenedores.infrastructure.web.DTO.request.CreateContenedorRequest;
 import com.tp.contenedores.infrastructure.web.DTO.request.UpdateContenedorRequest;
-import org.hibernate.sql.Update;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
