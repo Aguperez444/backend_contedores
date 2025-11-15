@@ -4,21 +4,20 @@ import com.tp.contenedores.application.ports.IContenedorRepository;
 import com.tp.contenedores.domain.exceptions.ContenedorNotFoundException;
 import com.tp.contenedores.domain.models.CambioEstadoContenedor;
 import com.tp.contenedores.domain.models.Contenedor;
-import com.tp.contenedores.infrastructure.database.JPAHibernate.repositories.ContenedorRepositoryImpl;
+import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 import java.util.Optional;
 
 @Service
+@AllArgsConstructor
 public class ConsultarEstadoContenedor {
 
     private final IContenedorRepository contenedorRepository;
 
-    public ConsultarEstadoContenedor(ContenedorRepositoryImpl contenedorRepositoryImpl) {
-        this.contenedorRepository = contenedorRepositoryImpl;
-    }
-
+    @Transactional(readOnly = true)
     public String getEstado(Integer idContenedor) {
         //Busco el contenedor
         Optional<Contenedor> contenedor = contenedorRepository.findById(idContenedor);
