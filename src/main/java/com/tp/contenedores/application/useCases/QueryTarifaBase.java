@@ -3,19 +3,18 @@ package com.tp.contenedores.application.useCases;
 import com.tp.contenedores.application.ports.ITarifaBaseRepository;
 import com.tp.contenedores.domain.exceptions.TarifaBaseNotFoundException;
 import com.tp.contenedores.domain.models.TarifaBase;
+import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 
 @Service
+@AllArgsConstructor
 public class QueryTarifaBase {
 
     private final ITarifaBaseRepository tarifaBaseRepository;
 
-    public QueryTarifaBase(ITarifaBaseRepository cr){
-        this.tarifaBaseRepository = cr;
-    }
 
     @Transactional(readOnly = true)
     public List<TarifaBase> getAll() {

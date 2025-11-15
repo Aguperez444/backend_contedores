@@ -6,20 +6,20 @@ import com.tp.contenedores.application.ports.ITipoCamionRepository;
 import com.tp.contenedores.domain.exceptions.TipoCamionNotFoundException;
 import com.tp.contenedores.domain.models.TarifaBase;
 import com.tp.contenedores.domain.models.TipoCamion;
+import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.Optional;
 
 @Service
+@AllArgsConstructor
 public class CreateTarifaBase {
     private final ITarifaBaseRepository tarifaBaseRepository;
     private final ITipoCamionRepository tipoCamionRepository;
 
-    public CreateTarifaBase(ITarifaBaseRepository tbr, ITipoCamionRepository tcr){
-        this.tarifaBaseRepository = tbr;
-        this.tipoCamionRepository = tcr;
-    }
 
+    @Transactional
     public TarifaBase execute(double costoKm, double costoLitros, int tipoCamionId, double costoGestionTramo) {
 
         Optional<TipoCamion> tipoCamionOpt = this.tipoCamionRepository.findById(tipoCamionId);

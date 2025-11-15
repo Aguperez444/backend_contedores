@@ -1,8 +1,12 @@
 package com.tp.contenedores.domain.models;
 
+import lombok.AllArgsConstructor;
 import lombok.Data;
 
+import java.util.List;
+
 @Data
+@AllArgsConstructor
 public class Ruta {
     private Integer rutaId;
     private Integer cantidadTramos;
@@ -15,4 +19,5 @@ public class Ruta {
     private Integer alturaDestino;
     private Ciudad ciudadOrigen;
     private Ciudad ciudadDestino;
+    private List<Tramo> tramos;
 }
