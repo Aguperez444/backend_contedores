@@ -18,8 +18,16 @@ public class CreateCliente {
 
 
     @Transactional
-    public Cliente execute(String nombre, String apellido, String email, String telefono, Integer ciudadId, String calle, String altura, String userId) throws IllegalArgumentException {
-
+    public Cliente execute(
+            String nombre,
+            String apellido,
+            String email,
+            String telefono,
+            Integer ciudadId,
+            String calle,
+            String altura,
+            String userId
+    ) throws IllegalArgumentException {
 
         Optional<Ciudad> ciudadOpt = this.ciudadRepository.findById(ciudadId);
         Ciudad ciudad = ciudadOpt.orElseThrow(() -> new IllegalArgumentException("Ciudad no encontrada con id: " + ciudadId));
