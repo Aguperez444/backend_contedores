@@ -2,7 +2,6 @@ package com.tp.contenedores.application.useCases;
 
 import com.tp.contenedores.application.ports.IClienteRepository;
 import com.tp.contenedores.domain.exceptions.NullIdException;
-import com.tp.contenedores.domain.models.Camion;
 import com.tp.contenedores.domain.models.Cliente;
 import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Service;

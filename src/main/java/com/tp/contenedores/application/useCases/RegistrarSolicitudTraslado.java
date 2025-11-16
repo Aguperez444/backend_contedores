@@ -20,7 +20,7 @@ public class RegistrarSolicitudTraslado {
     private final CreateCliente createCliente;
     private final QueryEstadoSolicitud queryEstadoSolicitud;
 
-    /*
+    /* ENUNCIADO
     Registrar una nueva solicitud de transporte de contenedor. (Cliente)
     . La solicitud incluye la creación del contenedor con su identificación única
     . La solicitud incluye el registro del cliente si no existe previamente
@@ -48,7 +48,7 @@ public class RegistrarSolicitudTraslado {
             System.out.println(n.getMessage());
         }
 
-        // si no existe, lo crea
+        // si no existe, lo crea (llamando al servicio CreateCliente)
         if (!clienteExiste){
             nuevoCliente = createCliente.execute(
                     cliente.getNombre(),

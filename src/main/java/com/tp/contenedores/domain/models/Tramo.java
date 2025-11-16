@@ -15,7 +15,7 @@ public class Tramo {
     private Deposito depositoDestino;
     private Double costoEstimado;
     private Double costoReal;
-    private TarifaBase Tarifa;
+    private TarifaBase tarifa;
     private Date fechaHoraInicioEstimada;
     private Date fechaHoraFinEstimada;
     private Date fechaHoraInicioReal;
