@@ -18,13 +18,15 @@ public class RouteController {
 
 
     @PostMapping("/tentativas")
-    public List<OSRMRouteResponse> getTentativas(@RequestBody GetRutasTentativasRequest req){
+    public Ruta getTentativas(@RequestBody GetRutasTentativasRequest req){
 
-        return consultarRutasTentativas.consultarRutasTentativas(
+        return consultarRutasTentativas.consultarRutaTentativa(
                 req.getOrigenLng(),
                 req.getOrigenLat(),
+                req.getCalleOrigen(), req.getAlturaOrigen(), req.getCiudadOrigen(),
                 req.getDestinoLng(),
-                req.getDestinoLat()
+                req.getDestinoLat(),
+                req.getCalleDestino(), req.getAlturaDestino(), req.getCiudadDestino()
         );
     }
 

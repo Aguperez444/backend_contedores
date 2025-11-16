@@ -5,6 +5,6 @@ import lombok.Data;
 import java.util.List;
 @Data
 public class OSRMRouteResponse {
-    private List<OSRMRoute> routes;
+    private OSRMRoute route;
     private List<OSRMWaypoint> waypoints;
 }

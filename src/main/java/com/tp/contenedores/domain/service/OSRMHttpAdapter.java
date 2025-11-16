@@ -19,7 +19,7 @@ public class OSRMHttpAdapter implements IOSRMAdapter {
     public OSRMRouteResponse consultarRuta(String coordenadas) {
 
         String url = String.format(
-                "https://router.project-osrm.org/route/v1/driving/%s?overview=false&alternatives=3&steps=false&geometries=geojson",
+                "https://router.project-osrm.org/route/v1/driving/%s?overview=false&alternatives=false&steps=false&geometries=geojson",
                 coordenadas
         );
 
