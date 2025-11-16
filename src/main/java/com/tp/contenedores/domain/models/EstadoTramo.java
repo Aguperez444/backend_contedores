@@ -1,9 +1,22 @@
 package com.tp.contenedores.domain.models;
 
-import lombok.Data;
+import java.util.Objects;
 
-@Data
-public class EstadoTramo {
-    private Integer estadoTramoId;
-    private String nombre;
+public enum EstadoTramo {
+    Pendiente(1),
+    EnViaje(2),
+    Realizado(3);
+
+    public final Integer id;
+
+    EstadoTramo(int id) {
+        this.id = id;
+    }
+    public int getId() {return id;}
+
+    public static EstadoTramo fromId(Integer id) {
+        if (id == null) return null;
+        for (EstadoTramo p : values()) if (Objects.equals(p.id, id)) return p;
+        throw new IllegalArgumentException("Estado de Tramo desconocido id=" + id);
+    }
 }

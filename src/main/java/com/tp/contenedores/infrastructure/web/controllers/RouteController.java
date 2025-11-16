@@ -1,11 +1,11 @@
 package com.tp.contenedores.infrastructure.web.controllers;
 
 import com.tp.contenedores.application.useCases.ConsultarRutasTentativas;
+import com.tp.contenedores.domain.models.Ruta;
 import com.tp.contenedores.infrastructure.web.DTO.request.GetRutasTentativasRequest;
 import com.tp.contenedores.infrastructure.web.DTO.response.OSRM.OSRMRouteResponse;
 import lombok.AllArgsConstructor;
 import org.springframework.web.bind.annotation.*;
-import org.springframework.web.client.RestTemplate;
 
 import java.util.List;
 
@@ -18,7 +18,7 @@ public class RouteController {
 
 
     @PostMapping("/tentativas")
-    public OSRMRouteResponse getTentativas(@RequestBody GetRutasTentativasRequest req){
+    public List<OSRMRouteResponse> getTentativas(@RequestBody GetRutasTentativasRequest req){
 
         return consultarRutasTentativas.consultarRutasTentativas(
                 req.getOrigenLng(),
@@ -28,4 +28,8 @@ public class RouteController {
         );
     }
 
+    @PostMapping
+    public Ruta crearRuta(@RequestBody Ruta ruta){
+        return null;
+    }
 }
