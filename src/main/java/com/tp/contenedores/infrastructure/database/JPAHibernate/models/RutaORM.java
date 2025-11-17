@@ -16,6 +16,7 @@ public class RutaORM {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "ruta_id")
     private Integer rutaId;
 
     @Column(name = "cantidad_tramos")
