@@ -1,5 +1,8 @@
 package com.tp.contenedores.infrastructure.database.JPAHibernate.models;
 
+import com.tp.contenedores.domain.models.EstadoSolicitud;
+import com.tp.contenedores.domain.models.Provincia;
+import com.tp.contenedores.infrastructure.database.JPAHibernate.mappers.ProvinciaMapper;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Data;
@@ -25,7 +28,8 @@ public class CambioEstadoSolicitudORM {
     @Column(name = "fecha_fin")
     private Date fechaFin;
 
-    @JoinColumn(name = "estado_solicitud_id", nullable = false)
-    private EstadoSolicitudORM estadoSolicitud;
+    @Column(name = "estado_solicitud_id", nullable = false)
+    @Convert(converter = ProvinciaMapper.class)
+    private EstadoSolicitud estadoSolicitud;
 
 }

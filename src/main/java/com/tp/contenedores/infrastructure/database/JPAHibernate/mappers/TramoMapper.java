@@ -13,12 +13,11 @@ public class TramoMapper {
         Objects.requireNonNull(tramoORM, "Tramo es null");
         return new Tramo(
                 tramoORM.getTramoId(),
-                RutaMapper.toDomain(tramoORM.getRuta()),
                 tramoORM.getOrden(),
-                TipoTramoMapper.toDomain(tramoORM.getTipoTramo()),
-                EstadoTramoMapper.toDomain(tramoORM.getEstadoTramo()),
-                DepositoMapper.toDomain(tramoORM.getDepositoOrigen()),
-                DepositoMapper.toDomain(tramoORM.getDepositoDestino()),
+                tramoORM.getTipoTramo(),
+                tramoORM.getEstadoTramo(),
+                GeoLocalizacionMapper.toDomain(tramoORM.getOrigen()),
+                GeoLocalizacionMapper.toDomain(tramoORM.getDestino()),
                 tramoORM.getCostoEstimado(),
                 tramoORM.getCostoReal(),
                 TarifaBaseMapper.toDomain(tramoORM.getTarifa()),
@@ -27,6 +26,7 @@ public class TramoMapper {
                 tramoORM.getFechaHoraInicioReal(),
                 tramoORM.getFechaHoraFinReal(),
                 CamionMapper.toDomain(tramoORM.getCamion())
+
         );
     }
 
@@ -34,12 +34,11 @@ public class TramoMapper {
         Objects.requireNonNull(tramo, "Tramo es null");
         return new TramoORM(
                 tramo.getTramoId(),
-                RutaMapper.toORM(tramo.getRuta()),
                 tramo.getOrden(),
-                TipoTramoMapper.toORM(tramo.getTipoTramo()),
-                EstadoTramoMapper.toORM(tramo.getEstadoTramo()),
-                DepositoMapper.toORM(tramo.getDepositoOrigen()),
-                DepositoMapper.toORM(tramo.getDepositoDestino()),
+                tramo.getTipoTramo(),
+                tramo.getEstadoTramo(),
+                GeoLocalizacionMapper.toORM(tramo.getOrigen()),
+                GeoLocalizacionMapper.toORM(tramo.getDestino()),
                 tramo.getCostoEstimado(),
                 tramo.getCostoReal(),
                 TarifaBaseMapper.toORM(tramo.getTarifa()),
@@ -49,5 +48,6 @@ public class TramoMapper {
                 tramo.getFechaHoraFinReal(),
                 CamionMapper.toORM(tramo.getCamion())
         );
+
     }
 }

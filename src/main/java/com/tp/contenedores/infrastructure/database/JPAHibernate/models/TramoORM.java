@@ -1,8 +1,7 @@
 package com.tp.contenedores.infrastructure.database.JPAHibernate.models;
 
-import com.tp.contenedores.domain.models.Deposito;
+
 import com.tp.contenedores.domain.models.EstadoTramo;
-import com.tp.contenedores.domain.models.Ruta;
 import com.tp.contenedores.domain.models.TipoTramo;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
@@ -24,25 +23,24 @@ public class TramoORM {
     @Column(name = "tramo_id")
     private Integer tramoId;
 
-    @JoinColumn(name = "ruta")
-    private RutaORM ruta;
 
     @Column(name = "orden")
     private Integer orden;
 
-    @JoinColumn(name = "tipo_tramo")
-    private TipoTramoORM tipoTramo;
 
-    @JoinColumn(name = "estado_tramo")
-    private EstadoTramoORM estadoTramo;
+    @Column(name = "tipo_tramo_id")
+    private TipoTramo tipoTramo;
 
-    @OneToOne
-    @JoinColumn(name = "origen")
-    private DepositoORM depositoOrigen;
+    @Column(name = "estado_tramo_id")
+    private EstadoTramo estadoTramo;
 
     @OneToOne
-    @JoinColumn(name = "destino")
-    private DepositoORM depositoDestino;
+    @JoinColumn(name = "origen_id")
+    private GeoLocalizacionORM origen;
+
+    @OneToOne
+    @JoinColumn(name = "destino_id")
+    private GeoLocalizacionORM destino;
 
     @Column(name = "costo_estimado")
     private Double costoEstimado;
@@ -70,3 +68,4 @@ public class TramoORM {
     @JoinColumn(name = "camion_id")
     private CamionORM camion;
 }
+
