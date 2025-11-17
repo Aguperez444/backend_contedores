@@ -19,13 +19,14 @@ public class SolicitudORM {
     @Column(name = "solicitud_id")
     private Integer solicitudId;
 
+    @OneToOne
     @JoinColumn(name = "contenedor_id", nullable = false)
     private ContenedorORM contenedor;
 
     @JoinColumn(name = "cliente_id", nullable = false)
     private ClienteORM cliente;
 
-    @OneToMany(cascade = CascadeType.ALL, orphanRemoval = true)
+    @OneToMany(fetch = FetchType.LAZY, cascade = CascadeType.ALL, orphanRemoval = true)
     @JoinColumn(name = "cambio_estado_solicitud_id", nullable = false)
     private List<CambioEstadoSolicitudORM> cambioEstadoSolicitud;
 

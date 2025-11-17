@@ -1,6 +1,7 @@
 package com.tp.contenedores.infrastructure.database.JPAHibernate.models;
 
-import com.tp.contenedores.domain.models.*;
+import com.tp.contenedores.domain.models.EstadoTramo;
+import com.tp.contenedores.domain.models.TipoTramo;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Data;
@@ -13,32 +14,29 @@ import java.util.Date;
 @NoArgsConstructor
 @Entity
 @Table(name = "tramo")
+@Inheritance(strategy = InheritanceType.JOINED)
 public class TramoORM {
-
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "tramo_id")
-    private Integer tramoId;
+    private Integer id;
 
-    @ManyToOne(fetch = FetchType.LAZY, optional = false)
-    @JoinColumn(name = "ruta_id", nullable = false)
-    private Ruta ruta;
-
-    //todo chequear que carajo es orden en la tabla (creo que es si fue el 1er, 2do o 3r tramo de la ruta, pero ni idea)
     @Column(name = "orden")
     private Integer orden;
 
-    @JoinColumn(name = "tipo_tramo_id", nullable = false)
-    private TipoTramoORM tipoTramo;
+    @Column(name = "tipo_tramo")
+    private TipoTramo tipoTramo;
 
-    @JoinColumn(name = "estado_tramo_id", nullable = false)
-    private EstadoTramoORM estadoTramo;
+    @Column(name = "estado_tramo")
+    private EstadoTramo estadoTramo;
 
-    @JoinColumn(name = "deposito_id", nullable = false)
-    private DepositoORM depositoOrigen;
+    @OneToOne
+    @JoinColumn(name = "origen")
+    private GeoLocalizacionORM origen;
 
-    @JoinColumn(name = "deposito_id", nullable = false)
-    private DepositoORM depositoDestino;
+    @OneToOne
+    @JoinColumn(name = "destino")
+    private GeoLocalizacionORM destino;
 
     @Column(name = "costo_estimado")
     private Double costoEstimado;
@@ -46,7 +44,8 @@ public class TramoORM {
     @Column(name = "costo_real")
     private Double costoReal;
 
-    @JoinColumn(name = "tarifa_id", nullable = false)
+    @ManyToOne
+    @JoinColumn(name = "tramo_id")
     private TarifaBaseORM tarifa;
 
     @Column(name = "fecha_hora_inicio_estimada")
@@ -61,7 +60,7 @@ public class TramoORM {
     @Column(name = "fecha_hora_fin_real")
     private Date fechaHoraFinReal;
 
-    @JoinColumn(name = "camion_id", nullable = false)
+    @ManyToOne
+    @JoinColumn(name = "camion_id")
     private CamionORM camion;
-
 }
