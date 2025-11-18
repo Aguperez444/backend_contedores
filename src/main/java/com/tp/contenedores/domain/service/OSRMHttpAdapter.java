@@ -22,7 +22,6 @@ public class OSRMHttpAdapter implements IOSRMAdapter {
                 "https://router.project-osrm.org/route/v1/driving/%s?overview=false&alternatives=false&steps=false&geometries=geojson",
                 coordenadas
         );
-
         return restTemplate.getForObject(url, OSRMRouteResponse.class);
     }
 }

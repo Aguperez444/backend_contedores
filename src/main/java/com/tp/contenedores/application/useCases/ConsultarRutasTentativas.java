@@ -6,7 +6,7 @@ import com.tp.contenedores.domain.models.*;
 import com.tp.contenedores.domain.service.CrearCoordenadasOSRM;
 import com.tp.contenedores.domain.service.SeleccionDepositos;
 import com.tp.contenedores.infrastructure.web.DTO.response.OSRM.OSRMRouteResponse;
-import com.tp.contenedores.infrastructure.web.DTO.response.OSRM.ResultadoTramoResponse;
+import com.tp.contenedores.infrastructure.web.DTO.response.ResultadoTramoResponse;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
@@ -28,8 +28,8 @@ public class ConsultarRutasTentativas {
         this.osrmAdapter = osrmAdapter;
     }
 
-    public Ruta consultarRutaTentativa(double origenLon, double origenLat, String calleOrigen, Integer alturaOrigen, Ciudad ciudadOrigen,
-                                                            double destinoLon, double destinoLat, String calleDestino, Integer alturaDestino, Ciudad ciudadDestino){
+    public Ruta consultarRutaTentativa(double origenLon, double origenLat, String calleOrigen, String alturaOrigen, Ciudad ciudadOrigen,
+                                       double destinoLon, double destinoLat, String calleDestino, String alturaDestino, Ciudad ciudadDestino){
 
         List<Deposito> depositos = depositoRepository.findAll();
 
@@ -51,17 +51,19 @@ public class ConsultarRutasTentativas {
             TipoTramo tipoTramo = TipoTramo.OrigenDestino;
             ResultadoTramoResponse resultadoTramo = calcularTramo(origen, destino, orden, tipoTramo);
             Tramo tramo = resultadoTramo.getTramo();
-            distanciaTotal =+ resultadoTramo.getDistancia();
-            tiempoTotal =+ resultadoTramo.getDuracion();
+            distanciaTotal += resultadoTramo.getDistancia();
+            tiempoTotal += resultadoTramo.getDuracion();
 
             tramos.add(tramo);
+
         } else {
+
             int orden = 1;
             TipoTramo tipoTramo = TipoTramo.OrigenDestino;
             ResultadoTramoResponse resultadoTramo = calcularTramo(origen, depositosConvenientes.getFirst().getLocalizacion(), orden, tipoTramo);
             Tramo tramo = resultadoTramo.getTramo();
-            distanciaTotal =+ resultadoTramo.getDistancia();
-            tiempoTotal =+ resultadoTramo.getDuracion();
+            distanciaTotal += resultadoTramo.getDistancia();
+            tiempoTotal += resultadoTramo.getDuracion();
 
             tramos.add(tramo);
 
@@ -72,8 +74,8 @@ public class ConsultarRutasTentativas {
                         depositosConvenientes.get(i+1).getLocalizacion(),
                         orden, tipoTramo);
                 tramo = resultadoTramo.getTramo();
-                distanciaTotal =+ resultadoTramo.getDistancia();
-                tiempoTotal =+ resultadoTramo.getDuracion();
+                distanciaTotal += resultadoTramo.getDistancia();
+                tiempoTotal += resultadoTramo.getDuracion();
                 tramos.add(tramo);
             }
 
@@ -83,8 +85,8 @@ public class ConsultarRutasTentativas {
                     destino,
                     orden, tipoTramo);
             tramo = resultadoTramo.getTramo();
-            distanciaTotal =+ resultadoTramo.getDistancia();
-            tiempoTotal =+ resultadoTramo.getDuracion();
+            distanciaTotal += resultadoTramo.getDistancia();
+            tiempoTotal += resultadoTramo.getDuracion();
             tramos.add(tramo);
         }
         return new  Ruta(null ,
@@ -100,9 +102,11 @@ public class ConsultarRutasTentativas {
         String coordenadas = crearCoordenadasOSRM.crearCoordenadas(pto1, pto2);
         OSRMRouteResponse tramoOSRM = osrmAdapter.consultarRuta(coordenadas);
 
+        System.out.println(tramoOSRM.getRoutes());
+        
         EstadoTramo estadoTramo = EstadoTramo.Pendiente;
-        double duracion = tramoOSRM.getRoute().getDuration();
-        double distancia = tramoOSRM.getRoute().getDistance();
+        double duracion = tramoOSRM.getRoutes().getDuration();
+        double distancia = tramoOSRM.getRoutes().getDistance();
         Date fechaActual = new Date();
         Date fechaFin = new Date(fechaActual.getTime() + (long) duracion * 1000);
         Tramo tramo = new Tramo(

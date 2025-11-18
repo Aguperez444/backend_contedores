@@ -14,8 +14,8 @@ public class GetRutasTentativasRequest {
     private double destinoLng;
     private String calleOrigen;
     private String calleDestino;
-    private Integer alturaOrigen;
-    private Integer alturaDestino;
+    private String alturaOrigen;
+    private String alturaDestino;
     private Ciudad ciudadOrigen;
     private Ciudad ciudadDestino;
 }
