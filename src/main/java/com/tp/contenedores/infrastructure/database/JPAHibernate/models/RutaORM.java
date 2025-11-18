@@ -17,33 +17,34 @@ import java.util.List;
 public class RutaORM {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "ruta_id")
     private Integer id;
 
     @OneToOne(cascade = CascadeType.ALL)
-    @JoinColumn(name = "origen_id", nullable = false)
+    @JoinColumn(name = "geo_localizacion_origen_id", nullable = false)
     private GeoLocalizacionORM origen;
 
     @Column(name = "calle_origen")
     private String calleOrigen;
     @Column(name = "altura_origen")
-    private Integer alturaOrigen;
+    private String alturaOrigen;
     @OneToOne(cascade = CascadeType.ALL)
     @JoinColumn(name = "ciudad_origen_id", nullable = false)
     private CiudadORM ciudadOrigen;
 
     @OneToOne(cascade = CascadeType.ALL)
-    @JoinColumn(name = "destino_id", nullable = false)
+    @JoinColumn(name = "geo_localizacion_destino_id", nullable = false)
     private GeoLocalizacionORM destino;
 
     @Column(name = "calle_destino")
     private String calleDestino;
     @Column(name = "altura_destino")
-    private Integer alturaDestino;
+    private String alturaDestino;
     @OneToOne(cascade = CascadeType.ALL)
     @JoinColumn(name = "ciudad_destino_id", nullable = false)
     private CiudadORM ciudadDestino;
 
-    @OneToMany(mappedBy = "ruta", cascade = CascadeType.ALL)
+    @OneToMany(cascade = CascadeType.ALL, orphanRemoval = true)
     @JoinColumn(name = "ruta_id", nullable = false)
     private List<TramoORM> tramos;
 

@@ -12,12 +12,12 @@ public class Ruta {
 
     private GeoLocalizacion LocalizacionOrigen;
     private String calleOrigen;
-    private Integer alturaOrigen;
+    private String alturaOrigen;
     private Ciudad ciudadOrigen;
 
     private GeoLocalizacion LocalizacionDestino;
     private String calleDestino;
-    private Integer alturaDestino;
+    private String alturaDestino;
     private Ciudad ciudadDestino;
 
     private List<Tramo> tramos;

@@ -24,18 +24,18 @@ public class TramoORM {
     @Column(name = "orden")
     private Integer orden;
 
-    @Column(name = "tipo_tramo")
+    @Column(name = "tipo_tramo_id")
     private TipoTramo tipoTramo;
 
-    @Column(name = "estado_tramo")
+    @Column(name = "estado_tramo_id")
     private EstadoTramo estadoTramo;
 
     @OneToOne
-    @JoinColumn(name = "origen")
+    @JoinColumn(name = "geo_localizacion_origen_id")
     private GeoLocalizacionORM origen;
 
     @OneToOne
-    @JoinColumn(name = "destino")
+    @JoinColumn(name = "geo_localizacion_destino_id")
     private GeoLocalizacionORM destino;
 
     @Column(name = "costo_estimado")
@@ -45,7 +45,7 @@ public class TramoORM {
     private Double costoReal;
 
     @ManyToOne
-    @JoinColumn(name = "tramo_id")
+    @JoinColumn(name = "tarifa_id")
     private TarifaBaseORM tarifa;
 
     @Column(name = "fecha_hora_inicio_estimada")

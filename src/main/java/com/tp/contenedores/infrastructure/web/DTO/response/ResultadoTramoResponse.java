@@ -1,4 +1,4 @@
-package com.tp.contenedores.infrastructure.web.DTO.response.OSRM;
+package com.tp.contenedores.infrastructure.web.DTO.response;
 
 import com.tp.contenedores.domain.models.Tramo;
 import lombok.AllArgsConstructor;
