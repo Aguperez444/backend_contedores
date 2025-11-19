@@ -18,19 +18,27 @@
     </properties>
 
     <dependencies>
-        <!-- Spring Cloud Gateway (reactive) -->
+
+        <!-- Gateway reactivo -->
         <dependency>
             <groupId>org.springframework.cloud</groupId>
             <artifactId>spring-cloud-starter-gateway</artifactId>
         </dependency>
 
-        <!-- Opcional: Actuator para health/info -->
+        <!-- NO Swagger, NO MVC, NO Web, NO Springdoc -->
+
+        <!-- Actuator (opcional) -->
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-actuator</artifactId>
         </dependency>
 
-        <!-- Lombok solo como provided/optional si se quisiera -->
+        <!-- Para validar tokens JWT o Keycloak, si aplica -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-oauth2-resource-server</artifactId>
+        </dependency>
+
         <dependency>
             <groupId>org.projectlombok</groupId>
             <artifactId>lombok</artifactId>
@@ -42,6 +50,7 @@
             <artifactId>spring-boot-starter-test</artifactId>
             <scope>test</scope>
         </dependency>
+
     </dependencies>
 
 </project>

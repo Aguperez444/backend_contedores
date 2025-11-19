@@ -11,13 +11,13 @@ spring:
         - PreserveHostHeader
       routes:
         - id: ms-solicitudes
-          uri: http://localhost:3000
+          uri: ${MS_SOLICITUDES_URI:http://localhost:3000}
           predicates:
             - Path=/solicitudes/**
           filters:
             - StripPrefix=1
         - id: ms-camiones
-          uri: http://localhost:3001
+          uri: ${MS_CAMIONES_URI:http://localhost:3001}
           predicates:
             - Path=/camiones/**
           filters:

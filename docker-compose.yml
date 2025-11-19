@@ -1,0 +1,79 @@
+version: "3.9"
+
+name: contenedores-stack
+
+networks:
+  backend:
+    driver: bridge
+
+volumes:
+  sqlite_data:
+    driver: local
+
+services:
+  keycloak:
+    image: quay.io/keycloak/keycloak:24.0
+    command: start-dev
+    environment:
+      - KEYCLOAK_ADMIN=admin
+      - KEYCLOAK_ADMIN_PASSWORD=admin
+    ports:
+      - "8081:8080" # Host 8081 -> Container 8080
+    #healthcheck:
+    #  test: ["CMD", "bash", "-c", "curl -fsS http://localhost:8080/realms || exit 1"]
+    #  interval: 10s
+    #  timeout: 3s
+    #  retries: 20
+    networks:
+      - backend
+
+  ms-solicitudes:
+    build:
+      context: .
+      dockerfile: ms-solicitudes/Dockerfile
+    environment:
+      # Override issuer to resolve inside the Docker network
+      - SPRING_SECURITY_OAUTH2_RESOURCESERVER_JWT_ISSUER_URI=http://keycloak:8080/realms/TPBackend
+      - SPRING_SECURITY_OAUTH2_RESOURCESERVER_JWT_JWK_SET_URI=http://keycloak:8080/realms/TPBackend/protocol/openid-connect/certs
+      # Point SQLite to a shared volume inside the container
+      - SPRING_DATASOURCE_URL=jdbc:sqlite:/data/BDD_BACKEND
+      - SPRING_DATASOURCE_DRIVER_CLASS_NAME=org.sqlite.JDBC
+    volumes:
+      - sqlite_data:/data
+    depends_on:
+      keycloak:
+        condition: service_healthy
+    networks:
+      - backend
+
+  ms-camiones:
+    build:
+      context: .
+      dockerfile: ms-camiones/Dockerfile
+    environment:
+      - SPRING_SECURITY_OAUTH2_RESOURCESERVER_JWT_ISSUER_URI=http://keycloak:8080/realms/TPBackend
+      - SPRING_SECURITY_OAUTH2_RESOURCESERVER_JWT_JWK_SET_URI=http://keycloak:8080/realms/TPBackend/protocol/openid-connect/certs
+      - SPRING_DATASOURCE_URL=jdbc:sqlite:/data/BDD_BACKEND
+      - SPRING_DATASOURCE_DRIVER_CLASS_NAME=org.sqlite.JDBC
+    volumes:
+      - sqlite_data:/data
+    depends_on:
+      keycloak:
+        condition: service_healthy
+    networks:
+      - backend
+
+  api-gateway:
+    build:
+      context: .
+      dockerfile: ms-apigateway/Dockerfile
+    ports:
+      - "8080:8080"
+    environment:
+      - MS_SOLICITUDES_URI=http://ms-solicitudes:3000
+      - MS_CAMIONES_URI=http://ms-camiones:3001
+    depends_on:
+      - ms-solicitudes
+      - ms-camiones
+    networks:
+      - backend
