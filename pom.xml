@@ -11,7 +11,8 @@
 	<groupId>com.tp</groupId>
 	<artifactId>contenedores</artifactId>
 	<version>0.0.1-SNAPSHOT</version>
-	<name>contenedores</name>
+    <packaging>pom</packaging>
+    <name>contenedores</name>
 	<description>Project for backend</description>
 	<url/>
 	<licenses>
@@ -20,7 +21,11 @@
 	<developers>
 		<developer/>
 	</developers>
-	<scm>
+    <modules>
+        <module>ms-solicitudes</module>
+        <module>ms-camiones</module>
+    </modules>
+    <scm>
 		<connection/>
 		<developerConnection/>
 		<tag/>
