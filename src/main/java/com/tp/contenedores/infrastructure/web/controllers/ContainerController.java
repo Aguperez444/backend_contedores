@@ -35,7 +35,7 @@ public class ContainerController {
     public Contenedor createNewContenedor(@RequestBody CreateContenedorRequest request) {
         double pesoToneladas = request.getPesoToneladas();
         double volumenLts = request.getVolumenLts();
-        return createContenedor.createNewContenedor(pesoToneladas, volumenLts);
+        return createContenedor.execute(pesoToneladas, volumenLts);
     }
 
     @PutMapping

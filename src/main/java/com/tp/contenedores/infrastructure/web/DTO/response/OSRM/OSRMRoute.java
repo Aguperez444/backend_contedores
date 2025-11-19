@@ -4,8 +4,8 @@ import lombok.Data;
 
 @Data
 public class OSRMRoute {
-    private double distance;
-    private double duration;
+    private Double distance;
+    private Double duration;
     private OSRMGeometry geometry;
 
 }

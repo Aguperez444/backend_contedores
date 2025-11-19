@@ -14,6 +14,11 @@ public enum TipoTramo {
         this.id = id;
     }
 
+
+    public int getId() {
+        return id;
+    }
+
     public static TipoTramo fromId(Integer id) {
         if (id == null) return null;
         for (TipoTramo p : values()) if (Objects.equals(p.id, id)) return p;

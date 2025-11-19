@@ -20,7 +20,7 @@ public class CreateContenedor {
     * Estado: Creado - EnViaje - EnDeposito - Entregado
     */
 
-    public Contenedor createNewContenedor(double pesoToneladas, double volumenLts){
+    public Contenedor execute(double pesoToneladas, double volumenLts){
         //Buscar estado creado
         EstadoContenedor estado = EstadoContenedor.Creado;
         //Crear cambio estado

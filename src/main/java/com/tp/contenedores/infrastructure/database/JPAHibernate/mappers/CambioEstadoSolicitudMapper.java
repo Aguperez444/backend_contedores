@@ -16,7 +16,7 @@ public class CambioEstadoSolicitudMapper {
                 cambioEstadoSolicitudORM.getCambioEstadoSolicitudId(),
                 cambioEstadoSolicitudORM.getFechaInicio(),
                 cambioEstadoSolicitudORM.getFechaFin(),
-                EstadoSolicitudMapper.toDomain(cambioEstadoSolicitudORM.getEstadoSolicitud())
+                cambioEstadoSolicitudORM.getEstadoSolicitud()
         );
     }
 
@@ -26,7 +26,7 @@ public class CambioEstadoSolicitudMapper {
                 cambioEstadoSolicitud.getCambioEstadoSolicitudId(),
                 cambioEstadoSolicitud.getFechaInicio(),
                 cambioEstadoSolicitud.getFechaFin(),
-                EstadoSolicitudMapper.toORM(cambioEstadoSolicitud.getEstadoSolicitud())
+                cambioEstadoSolicitud.getEstadoSolicitud()
         );
     }
 }

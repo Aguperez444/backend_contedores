@@ -1,6 +1,5 @@
 package com.tp.contenedores.infrastructure.database.JPAHibernate.models;
 
-import com.tp.contenedores.domain.models.Ciudad;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Data;
@@ -18,11 +17,17 @@ public class RutaORM {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "ruta_id")
-    private Integer id;
+    private Integer rutaId;
+
+    @Column(name = "cantidad_tramos")
+    private Integer cantidadTramos;
+
+    @Column(name = "cantidad_depositos")
+    private Integer cantidadDepositos;
 
     @OneToOne(cascade = CascadeType.ALL)
     @JoinColumn(name = "geo_localizacion_origen_id", nullable = false)
-    private GeoLocalizacionORM origen;
+    private GeoLocalizacionORM localizacionOrigen;
 
     @Column(name = "calle_origen")
     private String calleOrigen;
@@ -34,7 +39,7 @@ public class RutaORM {
 
     @OneToOne(cascade = CascadeType.ALL)
     @JoinColumn(name = "geo_localizacion_destino_id", nullable = false)
-    private GeoLocalizacionORM destino;
+    private GeoLocalizacionORM localizacionDestino;
 
     @Column(name = "calle_destino")
     private String calleDestino;

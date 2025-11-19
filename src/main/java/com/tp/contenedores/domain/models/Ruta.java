@@ -11,10 +11,10 @@ public class Ruta {
     private Integer rutaId;
     private Integer cantidadTramos;
     private Integer cantidadDepositos;
+    private GeoLocalizacion LocalizacionOrigen;
     private String calleOrigen;
     private String alturaOrigen;
     private Ciudad ciudadOrigen;
-    private GeoLocalizacion LocalizacionOrigen;
     private GeoLocalizacion LocalizacionDestino;
     private String calleDestino;
     private String alturaDestino;

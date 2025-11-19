@@ -6,6 +6,8 @@ import com.tp.contenedores.infrastructure.web.DTO.request.GetRutasTentativasRequ
 import lombok.AllArgsConstructor;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
+
 @RestController
 @RequestMapping("/api/route")
 @AllArgsConstructor
@@ -15,15 +17,15 @@ public class RouteController {
 
 
     @PostMapping("/tentativas")
-    public Ruta getTentativas(@RequestBody GetRutasTentativasRequest req){
+    public List<Ruta> getTentativas(@RequestBody GetRutasTentativasRequest req){
 
-        return consultarRutasTentativas.consultarRutaTentativa(
+        return consultarRutasTentativas.execute(
                 req.getOrigenLng(),
                 req.getOrigenLat(),
-                req.getCalleOrigen(), req.getAlturaOrigen(), req.getCiudadOrigen(),
+                req.getCalleOrigen(), req.getAlturaOrigen(), req.getCiudadOrigenId(),
                 req.getDestinoLng(),
                 req.getDestinoLat(),
-                req.getCalleDestino(), req.getAlturaDestino(), req.getCiudadDestino()
+                req.getCalleDestino(), req.getAlturaDestino(), req.getCiudadDestinoId()
         );
     }
 

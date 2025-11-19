@@ -1,27 +1,15 @@
 package com.tp.contenedores.infrastructure.database.JPAHibernate.mappers;
 
 import com.tp.contenedores.domain.models.EstadoTramo;
-import com.tp.contenedores.infrastructure.database.JPAHibernate.models.EstadoTramoORM;
+import jakarta.persistence.AttributeConverter;
+import jakarta.persistence.Converter;
 
-import java.util.Objects;
-
-public class EstadoTramoMapper {
-
-    private EstadoTramoMapper() {}
-
-    public static EstadoTramo toDomain(EstadoTramoORM estadoTramoORM){
-        Objects.requireNonNull(estadoTramoORM, "EstadoTramoORM es null");
-        return new EstadoTramo(
-                estadoTramoORM.getEstadoTramoId(),
-                estadoTramoORM.getNombre()
-        );
+@Converter(autoApply = false)
+public class EstadoTramoMapper implements AttributeConverter<EstadoTramo, Integer> {
+    @Override public Integer convertToDatabaseColumn(EstadoTramo attribute) {
+        return attribute == null ? null : attribute.getId();
     }
-
-    public static EstadoTramoORM toORM(EstadoTramo estadoTramo){
-        Objects.requireNonNull(estadoTramo, "EstadoTramo es null");
-        return new EstadoTramoORM(
-                estadoTramo.getEstadoTramoId(),
-                estadoTramo.getNombre()
-        );
+    @Override public EstadoTramo convertToEntityAttribute(Integer dbData) {
+        return EstadoTramo.fromId(dbData);
     }
 }

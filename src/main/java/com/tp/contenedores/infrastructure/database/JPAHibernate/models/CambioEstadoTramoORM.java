@@ -1,5 +1,7 @@
 package com.tp.contenedores.infrastructure.database.JPAHibernate.models;
 
+import com.tp.contenedores.domain.models.EstadoTramo;
+import com.tp.contenedores.infrastructure.database.JPAHibernate.mappers.EstadoTramoMapper;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Data;
@@ -11,7 +13,7 @@ import java.util.Date;
 @AllArgsConstructor
 @NoArgsConstructor
 @Entity
-@Table(name = "camion")
+@Table(name = "cambio_estado_tramo")
 public class CambioEstadoTramoORM {
 
     @Id
@@ -25,6 +27,7 @@ public class CambioEstadoTramoORM {
     @Column(name = "fecha_fin")
     private Date fechaFin;
 
-    @JoinColumn(name = "estado_tramo_id", nullable = false)
-    private EstadoTramoORM estadoTramo;
+    @Column(name = "estado_tramo_id", nullable = false)
+    @Convert(converter = EstadoTramoMapper.class)
+    private EstadoTramo estadoTramo;
 }

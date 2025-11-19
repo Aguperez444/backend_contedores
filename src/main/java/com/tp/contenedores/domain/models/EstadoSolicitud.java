@@ -4,9 +4,10 @@ import java.util.Objects;
 
 
 public enum EstadoSolicitud {
-    Estado1(1),
-    Estado2(2),
-    Estado3(3);
+    borrador(1),
+    programada(2),
+    en_transito(3),
+    entregada(4);
 
     public final Integer id;
 

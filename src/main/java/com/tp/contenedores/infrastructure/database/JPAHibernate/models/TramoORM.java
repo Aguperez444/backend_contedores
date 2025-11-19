@@ -35,11 +35,11 @@ public class TramoORM {
 
     @OneToOne
     @JoinColumn(name = "geo_localizacion_origen_id")
-    private GeoLocalizacionORM origen;
+    private GeoLocalizacionORM localizacionOrigen;
 
     @OneToOne
     @JoinColumn(name = "geo_localizacion_destino_id")
-    private GeoLocalizacionORM destino;
+    private GeoLocalizacionORM localizacionDestino;
 
     @Column(name = "costo_estimado")
     private Double costoEstimado;

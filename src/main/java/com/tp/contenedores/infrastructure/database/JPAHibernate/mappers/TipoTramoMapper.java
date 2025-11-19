@@ -1,27 +1,16 @@
 package com.tp.contenedores.infrastructure.database.JPAHibernate.mappers;
 
+
 import com.tp.contenedores.domain.models.TipoTramo;
-import com.tp.contenedores.infrastructure.database.JPAHibernate.models.TipoTramoORM;
+import jakarta.persistence.AttributeConverter;
+import jakarta.persistence.Converter;
 
-import java.util.Objects;
-
-public class TipoTramoMapper {
-
-    private TipoTramoMapper(){}
-
-    public static TipoTramo toDomain(TipoTramoORM tipoTramoORM){
-        Objects.requireNonNull(tipoTramoORM, "TipoTramo es null");
-        return new TipoTramo(
-                tipoTramoORM.getTipoTramoId(),
-                tipoTramoORM.getNombre()
-        );
+@Converter(autoApply = false)
+public class TipoTramoMapper implements AttributeConverter<TipoTramo, Integer> {
+    @Override public Integer convertToDatabaseColumn(TipoTramo attribute) {
+        return attribute == null ? null : attribute.getId();
     }
-
-    public static TipoTramoORM toORM(TipoTramo tipoTramo){
-        Objects.requireNonNull(tipoTramo, "TipoTramo es null");
-        return new TipoTramoORM(
-                tipoTramo.getTipoTramoId(),
-                tipoTramo.getNombre()
-        );
+    @Override public TipoTramo convertToEntityAttribute(Integer dbData) {
+        return TipoTramo.fromId(dbData);
     }
 }

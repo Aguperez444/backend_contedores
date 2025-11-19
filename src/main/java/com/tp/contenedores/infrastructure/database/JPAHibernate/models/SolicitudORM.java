@@ -23,11 +23,12 @@ public class SolicitudORM {
     @JoinColumn(name = "contenedor_id", nullable = false)
     private ContenedorORM contenedor;
 
+    @ManyToOne
     @JoinColumn(name = "cliente_id", nullable = false)
     private ClienteORM cliente;
 
-    @OneToMany(fetch = FetchType.LAZY, cascade = CascadeType.ALL)
-    @JoinColumn(name = "cambio_estado_solicitud_id", nullable = false)
+    @OneToMany(fetch = FetchType.EAGER, cascade = CascadeType.ALL)
+    @JoinColumn(name = "solicitud_id", nullable = false)
     private List<CambioEstadoSolicitudORM> cambioEstadoSolicitud;
 
     @OneToOne(cascade = CascadeType.ALL)

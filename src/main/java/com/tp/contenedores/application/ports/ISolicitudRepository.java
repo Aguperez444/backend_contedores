@@ -9,6 +9,5 @@ public interface ISolicitudRepository {
     Optional<Solicitud> findById(Integer id);
     Solicitud createNew(Solicitud solicitud);
     Solicitud update(Solicitud solicitud);
-    void deleteById(Integer id);
     List<Solicitud> findAll();
 }

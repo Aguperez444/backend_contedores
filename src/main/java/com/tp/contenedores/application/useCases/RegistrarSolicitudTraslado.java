@@ -28,13 +28,13 @@ public class RegistrarSolicitudTraslado {
         por ejemplo: [borrador - programada - en tránsito - entregada]
     */
 
-    public Solicitud createNewSolicitud(
+    public Solicitud execute(
             Cliente cliente,
             double pesoContenedor,
             double volumenContenedor
     ){
         //crear nuevo Contenedor
-        Contenedor nuevoContenedor = createContenedor.createNewContenedor(pesoContenedor,volumenContenedor);
+        Contenedor nuevoContenedor = createContenedor.execute(pesoContenedor,volumenContenedor);
 
         boolean clienteExiste = false;
         Cliente nuevoCliente;
@@ -65,7 +65,7 @@ public class RegistrarSolicitudTraslado {
 
         //TODO cargar de DB un estado inicial de solicitud ¿cual es el estado inicial?
         //cargar Estado de DB
-        EstadoSolicitud estadoSolicitud = queryEstadoSolicitud.findByName("INICIAL");
+        EstadoSolicitud estadoSolicitud = EstadoSolicitud.borrador;
 
         //crear CambioEstado
         List<CambioEstadoSolicitud> cambiosEstado = new ArrayList<>();
@@ -80,6 +80,13 @@ public class RegistrarSolicitudTraslado {
 
         //TODO calcular ruta conectando con Maps
         //calcular la ruta
+        Solicitud nuevaSolicitud = createSolicitud(nuevoContenedor, nuevoCliente, cambiosEstado);
+
+        //Devolver
+        return solicitudRepository.createNew(nuevaSolicitud);
+    }
+
+    private Solicitud createSolicitud(Contenedor nuevoContenedor, Cliente nuevoCliente, List<CambioEstadoSolicitud> cambiosEstado) {
         Ruta ruta = null;
 
         //TODO calcular ¿como? teniendo la ruta definida
@@ -88,7 +95,7 @@ public class RegistrarSolicitudTraslado {
         String tiempoEstimado = "";
 
         //crear la Solicitud
-        Solicitud nuevaSolicitud = new Solicitud(
+        return new Solicitud(
                 null,
                 nuevoContenedor,
                 nuevoCliente,
@@ -99,9 +106,6 @@ public class RegistrarSolicitudTraslado {
                 tiempoEstimado,
                 null
         );
-
-        //Devolver
-        return solicitudRepository.createNew(nuevaSolicitud);
     }
 
 }

@@ -1,6 +1,5 @@
 package com.tp.contenedores.infrastructure.web.DTO.request;
 
-import com.tp.contenedores.domain.models.Ciudad;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 
@@ -8,14 +7,14 @@ import lombok.Data;
 @Data
 @AllArgsConstructor
 public class GetRutasTentativasRequest {
-    private double origenLat;
-    private double origenLng;
-    private double destinoLat;
-    private double destinoLng;
+    private Double origenLat;
+    private Double origenLng;
+    private Double destinoLat;
+    private Double destinoLng;
     private String calleOrigen;
     private String calleDestino;
     private String alturaOrigen;
     private String alturaDestino;
-    private Ciudad ciudadOrigen;
-    private Ciudad ciudadDestino;
+    private Integer ciudadOrigenId;
+    private Integer ciudadDestinoId;
 }

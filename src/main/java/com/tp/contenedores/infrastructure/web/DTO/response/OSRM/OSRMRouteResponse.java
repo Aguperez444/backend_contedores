@@ -7,8 +7,4 @@ import java.util.List;
 public class OSRMRouteResponse {
     private List<OSRMRoute> routes;
     private List<OSRMWaypoint> waypoints;
-
-    public OSRMRoute getRoutes() {
-        return (routes != null && !routes.isEmpty()) ? routes.getFirst() : null;
-    }
 }

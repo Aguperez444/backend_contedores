@@ -18,17 +18,22 @@ public class RutaMapper {
                 rutaORM.getRutaId(),
                 rutaORM.getCantidadTramos(),
                 rutaORM.getCantidadDepositos(),
-                GeoLocalizacionMapper.toDomain(rutaORM.getLocalizacionDestino()),
                 GeoLocalizacionMapper.toDomain(rutaORM.getLocalizacionOrigen()),
                 rutaORM.getCalleOrigen(),
-                rutaORM.getCalleDestino(),
                 rutaORM.getAlturaOrigen(),
-                rutaORM.getAlturaDestino(),
                 CiudadMapper.toDomain(rutaORM.getCiudadOrigen()),
+                GeoLocalizacionMapper.toDomain(rutaORM.getLocalizacionOrigen()),
+                rutaORM.getCalleDestino(),
+                rutaORM.getAlturaDestino(),
                 CiudadMapper.toDomain(rutaORM.getCiudadDestino()),
                 rutaORM.getTramos().stream()
                         .map(TramoMapper::toDomain)
-                        .collect(Collectors.toCollection(ArrayList::new))
+                        .collect(Collectors.toCollection(ArrayList::new)),
+                rutaORM.getDistancia(),
+                rutaORM.getTiempoEstimado(),
+                rutaORM.getTiempoReal(),
+                rutaORM.getCostoEstimado(),
+                rutaORM.getCostoReal()
         );
     }
 
@@ -38,17 +43,22 @@ public class RutaMapper {
                 ruta.getRutaId(),
                 ruta.getCantidadTramos(),
                 ruta.getCantidadDepositos(),
-                GeoLocalizacionMapper.toORM(ruta.getLocalizacionDestino()),
                 GeoLocalizacionMapper.toORM(ruta.getLocalizacionOrigen()),
                 ruta.getCalleOrigen(),
-                ruta.getCalleDestino(),
                 ruta.getAlturaOrigen(),
-                ruta.getAlturaDestino(),
                 CiudadMapper.toORM(ruta.getCiudadOrigen()),
+                GeoLocalizacionMapper.toORM(ruta.getLocalizacionOrigen()),
+                ruta.getCalleDestino(),
+                ruta.getAlturaDestino(),
                 CiudadMapper.toORM(ruta.getCiudadDestino()),
                 ruta.getTramos().stream()
                         .map(TramoMapper::toORM)
-                        .collect(Collectors.toCollection(ArrayList::new))
+                        .collect(Collectors.toCollection(ArrayList::new)),
+                ruta.getDistancia(),
+                ruta.getTiempoEstimado(),
+                ruta.getTiempoReal(),
+                ruta.getCostoEstimado(),
+                ruta.getCostoReal()
         );
     }
 
