@@ -24,6 +24,8 @@
     <modules>
         <module>ms-solicitudes</module>
         <module>ms-camiones</module>
+        <module>ms-apigateway</module>
+        <module>ms-apigateway</module>
     </modules>
     <scm>
 		<connection/>
