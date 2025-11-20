@@ -36,7 +36,7 @@ public class ClienteORM {
     private String calle;
 
     @Column(name = "altura")
-    private String Altura;
+    private String altura;
 
     @Column(name = "user_id")
     private String userId;

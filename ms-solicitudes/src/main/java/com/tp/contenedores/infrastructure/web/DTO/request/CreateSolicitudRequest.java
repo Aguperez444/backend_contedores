@@ -1,6 +1,5 @@
 package com.tp.contenedores.infrastructure.web.DTO.request;
 
-import com.tp.contenedores.domain.models.Ciudad;
 import lombok.Data;
 
 @Data
@@ -13,7 +12,7 @@ public class CreateSolicitudRequest {
     private String telefono;
     private Integer ciudadId;
     private String calle;
-    private String Altura;
+    private String altura;
     private String userId;
 
     //Datos del contenedor
