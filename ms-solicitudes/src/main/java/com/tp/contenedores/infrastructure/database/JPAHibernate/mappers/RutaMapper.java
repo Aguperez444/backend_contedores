@@ -13,7 +13,6 @@ public class RutaMapper {
     }
 
     public static Ruta toDomain(RutaORM rutaORM){
-        Objects.requireNonNull(rutaORM, "RutaORM es null");
         return new Ruta(
                 rutaORM.getRutaId(),
                 rutaORM.getCantidadTramos(),
@@ -38,7 +37,6 @@ public class RutaMapper {
     }
 
     public static RutaORM toORM(Ruta ruta){
-        Objects.requireNonNull(ruta, "Ruta es null");
         return new RutaORM(
                 ruta.getRutaId(),
                 ruta.getCantidadTramos(),

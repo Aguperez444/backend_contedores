@@ -32,7 +32,15 @@ public class SolicitudORM {
     private List<CambioEstadoSolicitudORM> cambioEstadoSolicitud;
 
     @OneToOne(cascade = CascadeType.ALL)
-    @JoinColumn(name = "ruta_id", nullable = false)
+    @JoinColumn(name = "geo_localizacion_origen_id", nullable = false)
+    private GeoLocalizacionORM geoLocalizacionOrigen;
+
+    @OneToOne(cascade = CascadeType.ALL)
+    @JoinColumn(name = "geo_localizacion_destino_id", nullable = false)
+    private GeoLocalizacionORM geoLocalizacionDestino;
+
+    @OneToOne(cascade = CascadeType.ALL)
+    @JoinColumn(name = "ruta_id", nullable = true)
     private RutaORM ruta;
 
     @Column(name = "costo_estimado")

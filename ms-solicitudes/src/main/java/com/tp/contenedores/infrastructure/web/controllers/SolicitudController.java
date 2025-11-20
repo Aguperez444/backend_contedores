@@ -1,7 +1,9 @@
 package com.tp.contenedores.infrastructure.web.controllers;
 
+import com.tp.contenedores.application.useCases.AsignarRutaASolicitud;
 import com.tp.contenedores.application.useCases.RegistrarSolicitudTraslado;
 import com.tp.contenedores.domain.models.Solicitud;
+import com.tp.contenedores.infrastructure.web.DTO.request.AsignarRutaASolicitudRequest;
 import com.tp.contenedores.infrastructure.web.DTO.request.CreateSolicitudRequest;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -13,9 +15,11 @@ import org.springframework.web.bind.annotation.RestController;
 public class SolicitudController {
 
     private final RegistrarSolicitudTraslado registrarSolicitudTraslado;
+    private final AsignarRutaASolicitud asignarRutaASolicitud;
 
     public SolicitudController(RegistrarSolicitudTraslado registrarSolicitudTraslado) {
         this.registrarSolicitudTraslado = registrarSolicitudTraslado;
+        this.asignarRutaASolicitud = new AsignarRutaASolicitud(null);
     }
 
     @PostMapping
@@ -39,5 +43,11 @@ public class SolicitudController {
                 request.getLongitudDestino()
         );
 
+    }
+
+    @PostMapping("/asignar")
+    public Solicitud crearRuta(@RequestBody AsignarRutaASolicitudRequest request) {
+
+        return asignarRutaASolicitud.execute(request.getSolicitudId(), request.getRuta());
     }
 }
