@@ -1,10 +1,10 @@
 package com.tp.contenedores.infrastructure.web.DTO.request;
 
-import com.tp.contenedores.domain.models.Ruta;
+import com.tp.contenedores.infrastructure.web.DTO.request.Ruta.RutaDTO;
 import lombok.Data;
 
 @Data
 public class AsignarRutaASolicitudRequest {
     private Integer solicitudId;
-    private Ruta ruta;
+    private RutaDTO ruta;
 }

@@ -4,7 +4,6 @@ import com.tp.contenedores.domain.models.Ruta;
 import com.tp.contenedores.infrastructure.database.JPAHibernate.models.RutaORM;
 
 import java.util.ArrayList;
-import java.util.Objects;
 import java.util.stream.Collectors;
 
 public class RutaMapper {
@@ -21,7 +20,7 @@ public class RutaMapper {
                 rutaORM.getCalleOrigen(),
                 rutaORM.getAlturaOrigen(),
                 CiudadMapper.toDomain(rutaORM.getCiudadOrigen()),
-                GeoLocalizacionMapper.toDomain(rutaORM.getLocalizacionOrigen()),
+                GeoLocalizacionMapper.toDomain(rutaORM.getLocalizacionDestino()),
                 rutaORM.getCalleDestino(),
                 rutaORM.getAlturaDestino(),
                 CiudadMapper.toDomain(rutaORM.getCiudadDestino()),
@@ -45,7 +44,7 @@ public class RutaMapper {
                 ruta.getCalleOrigen(),
                 ruta.getAlturaOrigen(),
                 CiudadMapper.toORM(ruta.getCiudadOrigen()),
-                GeoLocalizacionMapper.toORM(ruta.getLocalizacionOrigen()),
+                GeoLocalizacionMapper.toORM(ruta.getLocalizacionDestino()),
                 ruta.getCalleDestino(),
                 ruta.getAlturaDestino(),
                 CiudadMapper.toORM(ruta.getCiudadDestino()),

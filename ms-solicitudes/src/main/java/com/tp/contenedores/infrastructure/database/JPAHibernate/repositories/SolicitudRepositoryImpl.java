@@ -3,6 +3,7 @@ package com.tp.contenedores.infrastructure.database.JPAHibernate.repositories;
 
 import com.tp.contenedores.application.ports.ISolicitudRepository;
 
+import com.tp.contenedores.domain.exceptions.SolicitudNotFoundException;
 import com.tp.contenedores.domain.models.Solicitud;
 import com.tp.contenedores.infrastructure.database.JPAHibernate.mappers.SolicitudMapper;
 import com.tp.contenedores.infrastructure.database.JPAHibernate.models.SolicitudORM;
@@ -37,10 +38,25 @@ public class SolicitudRepositoryImpl implements ISolicitudRepository {
 
     @Override
     public Solicitud update(Solicitud Solicitud) {
-        SolicitudORM orm = SolicitudMapper.toORM(Solicitud);
-        em.merge(orm);
+        // Buscar la solicitud existente en la base de datos
+        SolicitudORM existingOrm = em.find(SolicitudORM.class, Solicitud.getSolicitudId());
+        if (existingOrm == null) {
+            throw new SolicitudNotFoundException(Solicitud.getSolicitudId());
+        }
+        // Convertir el domain a ORM
+        SolicitudORM newOrm = SolicitudMapper.toORM(Solicitud);
+
+        // Actualizar los campos de la solicitud existente
+        existingOrm.setRuta(newOrm.getRuta());
+        existingOrm.setCostoEstimado(newOrm.getCostoEstimado());
+        existingOrm.setCostoReal(newOrm.getCostoReal());
+        existingOrm.setTiempoEstimado(newOrm.getTiempoEstimado());
+        existingOrm.setTiempoReal(newOrm.getTiempoReal());
+
+        // Merge de la entidad existente (con cascade, persistirá la ruta y tramos)
+        SolicitudORM merged = em.merge(existingOrm);
         em.flush();
-        return SolicitudMapper.toDomain(orm);
+        return SolicitudMapper.toDomain(merged);
     }
 
     @Override

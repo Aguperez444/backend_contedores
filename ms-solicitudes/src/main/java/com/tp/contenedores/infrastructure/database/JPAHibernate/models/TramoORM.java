@@ -36,11 +36,11 @@ public class TramoORM {
     @Convert(converter = EstadoTramoMapper.class)
     private EstadoTramo estadoTramo;
 
-    @OneToOne
+    @OneToOne(cascade = CascadeType.ALL)
     @JoinColumn(name = "geo_localizacion_origen_id")
     private GeoLocalizacionORM localizacionOrigen;
 
-    @OneToOne
+    @OneToOne(cascade = CascadeType.ALL)
     @JoinColumn(name = "geo_localizacion_destino_id")
     private GeoLocalizacionORM localizacionDestino;
 
