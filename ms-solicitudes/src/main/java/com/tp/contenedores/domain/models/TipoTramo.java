@@ -1,4 +1,6 @@
 package com.tp.contenedores.domain.models;
+import com.tp.contenedores.domain.exceptions.TipoTramoNotFoundException;
+
 import java.util.Objects;
 
 
@@ -13,7 +15,6 @@ public enum TipoTramo {
         this.id = id;
     }
 
-
     public int getId() {
         return id;
     }
@@ -21,7 +22,7 @@ public enum TipoTramo {
     public static TipoTramo fromId(Integer id) {
         if (id == null) return null;
         for (TipoTramo p : values()) if (Objects.equals(p.id, id)) return p;
-        throw new IllegalArgumentException("Tipo de Tramo desconocido id=" + id);
+        throw new TipoTramoNotFoundException(id);
     }
 
 

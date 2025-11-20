@@ -10,6 +10,7 @@ import org.springframework.transaction.annotation.Transactional;
 @Service
 @AllArgsConstructor
 public class CreateCiudad {
+
     private final ICiudadRepository ciudadRepository;
 
     @Transactional

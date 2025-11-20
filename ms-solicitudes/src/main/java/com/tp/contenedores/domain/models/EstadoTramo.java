@@ -1,5 +1,7 @@
 package com.tp.contenedores.domain.models;
 
+import com.tp.contenedores.domain.exceptions.EstadoTramoNotFoundException;
+
 import java.util.Objects;
 
 public enum EstadoTramo {
@@ -16,8 +18,12 @@ public enum EstadoTramo {
 
     public static EstadoTramo fromId(Integer id) {
         if (id == null) return null;
-        for (EstadoTramo p : values()) if (Objects.equals(p.id, id)) return p;
-        throw new IllegalArgumentException("Estado de Tramo desconocido id=" + id);
+        for (EstadoTramo p : values()){
+            if (Objects.equals(p.id, id)){
+                return p;
+            }
+        }
+        throw new EstadoTramoNotFoundException(id);
     }
 
 }

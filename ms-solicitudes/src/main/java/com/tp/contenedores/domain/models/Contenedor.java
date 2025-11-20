@@ -8,7 +8,7 @@ import java.util.List;
 @AllArgsConstructor
 public class Contenedor {
     private Integer contenedorId;
-    private double pesoToneladas;
-    private double volumenLts;
+    private Double pesoToneladas;
+    private Double volumenLts;
     private List<CambioEstadoContenedor> cambioEstadoContenedor;
 }

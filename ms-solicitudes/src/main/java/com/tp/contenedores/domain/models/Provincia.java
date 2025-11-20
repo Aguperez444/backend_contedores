@@ -1,5 +1,7 @@
 package com.tp.contenedores.domain.models;
 
+import com.tp.contenedores.domain.exceptions.ProvinciaNotFoundException;
+
 import java.util.Objects;
 
 public enum Provincia {
@@ -41,6 +43,6 @@ public enum Provincia {
     public static Provincia fromId(Integer id) {
         if (id == null) return null;
         for (Provincia p : values()) if (Objects.equals(p.id, id)) return p;
-        throw new IllegalArgumentException("Provincia desconocida id=" + id);
+        throw new ProvinciaNotFoundException(id);
     }
 }

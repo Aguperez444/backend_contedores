@@ -7,6 +7,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
+import java.util.Optional;
 
 @Service
 @AllArgsConstructor
@@ -17,5 +18,10 @@ public class QueryCiudades {
     @Transactional(readOnly = true)
     public List<Ciudad> getAll() {
         return ciudadRepository.findAll();
+    }
+
+    @Transactional(readOnly = true)
+    public Optional<Ciudad> findById(Integer id){
+        return ciudadRepository.findById(id);
     }
 }

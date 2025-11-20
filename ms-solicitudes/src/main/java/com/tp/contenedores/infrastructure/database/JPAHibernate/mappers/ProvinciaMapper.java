@@ -5,10 +5,12 @@ import jakarta.persistence.Converter;
 
 @Converter()
 public class ProvinciaMapper implements AttributeConverter<Provincia, Integer> {
-    @Override public Integer convertToDatabaseColumn(Provincia attribute) {
+    @Override
+    public Integer convertToDatabaseColumn(Provincia attribute) {
         return attribute == null ? null : attribute.getId();
     }
-    @Override public Provincia convertToEntityAttribute(Integer dbData) {
+    @Override
+    public Provincia convertToEntityAttribute(Integer dbData) {
         return Provincia.fromId(dbData);
     }
 }
