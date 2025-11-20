@@ -32,9 +32,6 @@ services:
       context: .
       dockerfile: ms-solicitudes/Dockerfile
     environment:
-      # Override issuer to resolve inside the Docker network
-      - SPRING_SECURITY_OAUTH2_RESOURCESERVER_JWT_ISSUER_URI=http://keycloak:8080/realms/TPBackend
-      - SPRING_SECURITY_OAUTH2_RESOURCESERVER_JWT_JWK_SET_URI=http://keycloak:8080/realms/TPBackend/protocol/openid-connect/certs
       # Point SQLite to a shared volume inside the container
       - SPRING_DATASOURCE_URL=jdbc:sqlite:/data/BDD_BACKEND
       - SPRING_DATASOURCE_DRIVER_CLASS_NAME=org.sqlite.JDBC
@@ -51,8 +48,6 @@ services:
       context: .
       dockerfile: ms-camiones/Dockerfile
     environment:
-      - SPRING_SECURITY_OAUTH2_RESOURCESERVER_JWT_ISSUER_URI=http://keycloak:8080/realms/TPBackend
-      - SPRING_SECURITY_OAUTH2_RESOURCESERVER_JWT_JWK_SET_URI=http://keycloak:8080/realms/TPBackend/protocol/openid-connect/certs
       - SPRING_DATASOURCE_URL=jdbc:sqlite:/data/BDD_BACKEND
       - SPRING_DATASOURCE_DRIVER_CLASS_NAME=org.sqlite.JDBC
     volumes:

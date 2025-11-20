@@ -1,4 +1,4 @@
-package com.tp.contenedores.infrastructure.security;
+package com.tp.contenedores.apigateway.infrastructure.security;
 
 import org.springframework.stereotype.Service;
 import org.springframework.util.LinkedMultiValueMap;
@@ -17,7 +17,7 @@ public class KeycloakService {
     }
 
     public String getAdminToken() {
-        String url = "http://localhost:8080/realms/TPBackend/protocol/openid-connect/token";
+        String url = "http://localhost:8081/realms/TPBackend/protocol/openid-connect/token";
 
         MultiValueMap<String, String> body = new LinkedMultiValueMap<>();
         body.add("grant_type", "client_credentials");

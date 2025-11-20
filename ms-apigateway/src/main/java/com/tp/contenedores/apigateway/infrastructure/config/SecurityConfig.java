@@ -1,13 +1,11 @@
-package com.tp.contenedores.infrastructure.config;
+package com.tp.contenedores.apigateway.infrastructure.config;
 
-import com.tp.contenedores.infrastructure.security.KeycloakRoleConverter;
+
+import com.tp.contenedores.apigateway.infrastructure.security.KeycloakRoleConverter;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
-import org.springframework.core.convert.converter.Converter;
-import org.springframework.security.authentication.AbstractAuthenticationToken;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configurers.AbstractHttpConfigurer;
-import org.springframework.security.oauth2.jwt.Jwt;
 import org.springframework.security.oauth2.server.resource.authentication.JwtAuthenticationConverter;
 import org.springframework.security.web.SecurityFilterChain;
 
@@ -25,9 +23,12 @@ public class SecurityConfig {
         jwtAuthConverter.setJwtGrantedAuthoritiesConverter(new KeycloakRoleConverter());
 
         http
-                .csrf(csrf -> csrf.disable()) // Borrar luego de desarrollar
+                .csrf(AbstractHttpConfigurer::disable) // Borrar luego de desarrollar
+                .httpBasic(AbstractHttpConfigurer::disable) // Desactiva HTTP Basic
+                .formLogin(AbstractHttpConfigurer::disable) // Desactiva form login
                 .authorizeHttpRequests(auth -> auth
-                        .anyRequest().permitAll()
+                        .requestMatchers("/auth/**").permitAll() // login/register públicos
+                        .anyRequest().authenticated()
                 )
                 .oauth2ResourceServer(oauth2 -> oauth2
                         .jwt(jwt -> jwt.jwtAuthenticationConverter(jwtAuthConverter))

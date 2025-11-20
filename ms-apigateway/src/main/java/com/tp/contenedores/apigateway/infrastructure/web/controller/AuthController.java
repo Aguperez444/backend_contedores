@@ -1,7 +1,7 @@
-package com.tp.contenedores.infrastructure.web.controllers;
+package com.tp.contenedores.apigateway.infrastructure.web.controller;
 
-import com.tp.contenedores.infrastructure.security.KeycloakService;
-import com.tp.contenedores.infrastructure.security.RegisterDTO;
+import com.tp.contenedores.apigateway.infrastructure.security.KeycloakService;
+import com.tp.contenedores.apigateway.infrastructure.security.RegisterDTO;
 import org.springframework.http.*;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.client.HttpClientErrorException;
@@ -30,7 +30,7 @@ public class AuthController {
     public Map<String, Object> login(@RequestParam String username,
                                      @RequestParam String password) {
 
-        String url = "http://localhost:8080/realms/TPBackend/protocol/openid-connect/token";
+        String url = "http://localhost:8081/realms/TPBackend/protocol/openid-connect/token";
 
         MultiValueMap<String, String> body = new LinkedMultiValueMap<>();
         body.add("grant_type", "password");
@@ -55,7 +55,7 @@ public class AuthController {
                         .body(Map.of("error", "No se pudo obtener el token de administrador"));
             }
 
-            String url = "http://localhost:8080/admin/realms/TPBackend/users";
+            String url = "http://localhost:8081/admin/realms/TPBackend/users";
 
             Map<String, Object> user = new HashMap<>();
             user.put("username", username);

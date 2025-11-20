@@ -1,4 +1,4 @@
-package com.tp.contenedores.infrastructure.security;
+package com.tp.contenedores.apigateway.infrastructure.security;
 
 import org.springframework.core.convert.converter.Converter;
 import org.springframework.security.core.GrantedAuthority;
