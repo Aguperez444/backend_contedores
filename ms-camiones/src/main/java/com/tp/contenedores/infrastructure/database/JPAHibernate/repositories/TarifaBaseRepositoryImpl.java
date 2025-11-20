@@ -57,4 +57,23 @@ public class TarifaBaseRepositoryImpl implements ITarifaBaseRepository {
                 .map(TarifaBaseMapper::toDomain)
                 .collect(Collectors.toList());
     }
+
+    @Override
+    public TarifaBase findByParameters(Double volumenContenedorLts, Double pesoContenedorToneladas) {
+        var result = em.createQuery("SELECT tb FROM TarifaBaseORM tb " +
+                                "JOIN TipoCamionORM tc ON tc = tb.tipoCamion " +
+                                "WHERE tc.capacidadMaxPesoToneladas >= :peso " +
+                                "AND tc.capacidadMaxVolumenLts >= :volumen " +
+                                "ORDER BY tc.capacidadMaxPesoToneladas ASC",
+                                TarifaBaseORM.class)
+                .setParameter("peso", pesoContenedorToneladas)
+                .setParameter("volumen", volumenContenedorLts)
+                .getResultList();
+
+        System.out.println(result);
+
+        return result.isEmpty() ? null : TarifaBaseMapper.toDomain(result.getFirst());
+    }
+
 }
+

@@ -17,4 +17,5 @@ public class GetRutasTentativasRequest {
     private String alturaDestino;
     private Integer ciudadOrigenId;
     private Integer ciudadDestinoId;
+    private Integer contenedorId;
 }
