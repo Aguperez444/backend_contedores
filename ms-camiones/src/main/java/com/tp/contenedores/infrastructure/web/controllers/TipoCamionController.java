@@ -11,7 +11,7 @@ import java.util.List;
 
 @AllArgsConstructor
 @RestController
-@RequestMapping("/api/tipo_camion")
+@RequestMapping("/api/camiones/tipo_camion")
 public class TipoCamionController {
     private final CreateTipoCamion createTipoCamion;
     private final QueryTipoCamion queryTipoCamion;

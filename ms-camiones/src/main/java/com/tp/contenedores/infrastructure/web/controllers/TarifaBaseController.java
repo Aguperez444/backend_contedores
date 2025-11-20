@@ -15,7 +15,7 @@ import java.util.List;
 
 @RestController
 @AllArgsConstructor
-@RequestMapping("/api/tarifa_base")
+@RequestMapping("/api/camiones/tarifa_base")
 public class TarifaBaseController {
     private final CreateTarifaBase createTarifaBase;
     private final QueryTarifaBase queryTarifaBase;

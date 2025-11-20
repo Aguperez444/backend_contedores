@@ -8,7 +8,7 @@ import org.springframework.web.bind.annotation.*;
 
 @AllArgsConstructor
 @RestController
-@RequestMapping("/api/cliente")
+@RequestMapping("/api/solicitudes/cliente")
 public class ClienteController {
     private final CreateCliente createCliente;
 

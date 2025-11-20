@@ -19,11 +19,11 @@ services:
       - KEYCLOAK_ADMIN_PASSWORD=admin
     ports:
       - "8081:8080" # Host 8081 -> Container 8080
-    #healthcheck:
-    #  test: ["CMD", "bash", "-c", "curl -fsS http://localhost:8080/realms || exit 1"]
-    #  interval: 10s
-    #  timeout: 3s
-    #  retries: 20
+    healthcheck:
+      test: ["CMD", "bash", "-c", "bash -c '</dev/tcp/localhost/8080' || exit 1"]
+      interval: 10s
+      timeout: 3s
+      retries: 20
     networks:
       - backend
 
@@ -65,10 +65,36 @@ services:
     ports:
       - "8080:8080"
     environment:
-      - MS_SOLICITUDES_URI=http://ms-solicitudes:3000
-      - MS_CAMIONES_URI=http://ms-camiones:3001
+
+      #  GATEWAY - RUTAS
+
+      # ==== MS CAMIONES ====
+      SPRING_CLOUD_GATEWAY_ROUTES[0]_ID: ms-camiones
+      SPRING_CLOUD_GATEWAY_ROUTES[0]_URI: http://ms-camiones:8083
+      SPRING_CLOUD_GATEWAY_ROUTES[0]_PREDICATES[0]: Path=/api/camiones/**
+      SPRING_CLOUD_GATEWAY_ROUTES[0]_FILTERS[0]: StripPrefix=0
+
+      # ==== MS SOLICITUDES ====
+      SPRING_CLOUD_GATEWAY_ROUTES[1]_ID: ms-solicitudes
+      SPRING_CLOUD_GATEWAY_ROUTES[1]_URI: http://ms-solicitudes:8082
+      SPRING_CLOUD_GATEWAY_ROUTES[1]_PREDICATES[0]: Path=/api/solicitudes/**
+      SPRING_CLOUD_GATEWAY_ROUTES[1]_FILTERS[0]: StripPrefix=0
+
+
+      # SECURITY / KEYCLOAK
+      SPRING_SECURITY_OAUTH2_RESOURCESERVER_JWT_ISSUER_URI: http://keycloak:8080/realms/TPBackend
+
+      # PUERTO DEL GATEWAY
+      SERVER_PORT: 8080
+
+      #- MS_SOLICITUDES_URI=http://ms-solicitudes:8082
+      #- MS_CAMIONES_URI=http://ms-camiones:8083
     depends_on:
-      - ms-solicitudes
-      - ms-camiones
+      keycloak:
+        condition: service_healthy
+      ms-solicitudes:
+          condition: service_started
+      ms-camiones:
+          condition: service_started
     networks:
       - backend

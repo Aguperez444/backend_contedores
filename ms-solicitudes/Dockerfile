@@ -15,6 +15,6 @@ WORKDIR /app
 # Copy fat jar from the builder
 COPY --from=builder /workspace/ms-solicitudes/target/*.jar /app/app.jar
 
-EXPOSE 3000
+EXPOSE 8082
 
 ENTRYPOINT ["java","-jar","/app/app.jar"]

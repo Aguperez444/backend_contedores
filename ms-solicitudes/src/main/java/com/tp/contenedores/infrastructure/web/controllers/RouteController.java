@@ -9,7 +9,7 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
 @RestController
-@RequestMapping("/api/route")
+@RequestMapping("/api/solicitudes/route")
 @AllArgsConstructor
 public class RouteController {
 

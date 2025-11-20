@@ -10,7 +10,7 @@ import com.tp.contenedores.infrastructure.web.DTO.request.UpdateContenedorReques
 import org.springframework.web.bind.annotation.*;
 
 @RestController
-@RequestMapping("/api/container")
+@RequestMapping("/api/solicitudes/container")
 public class ContainerController {
 
     private final ConsultarEstadoContenedor consultarEstadoContenedor ;

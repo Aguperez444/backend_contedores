@@ -12,7 +12,7 @@ import java.util.List;
 
 @AllArgsConstructor
 @RestController
-@RequestMapping("/api/camion")
+@RequestMapping("/api/camiones/camion")
 public class CamionController {
     private final CreateCamion createCamion;
     private final QueryCamion queryCamion;

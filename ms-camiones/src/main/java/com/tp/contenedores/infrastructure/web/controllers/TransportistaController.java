@@ -14,7 +14,7 @@ import java.util.List;
 
 @AllArgsConstructor
 @RestController
-@RequestMapping("/api/transportista")
+@RequestMapping("/api/camiones/transportista")
 public class TransportistaController {
     private final CreateTransportista createTransportista;
     private final QueryTransportista queryTransportista;

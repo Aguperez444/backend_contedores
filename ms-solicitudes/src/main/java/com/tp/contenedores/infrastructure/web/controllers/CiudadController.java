@@ -11,7 +11,7 @@ import java.util.List;
 
 @AllArgsConstructor
 @RestController
-@RequestMapping("/api/ciudad")
+@RequestMapping("/api/solicitudes/ciudad")
 public class CiudadController {
     private final CreateCiudad createCiudad;
     private final QueryCiudades queryCiudades;

@@ -7,7 +7,7 @@ spring:
     oauth2:
       resourceserver:
         jwt:
-          issuer-uri: http://localhost:8081/realms/TPBackend
+          issuer-uri: ${SPRING_SECURITY_OAUTH2_RESOURCESERVER_JWT_ISSUER_URI}
 
   application:
     name: ms-apigateway
@@ -15,21 +15,7 @@ spring:
   cloud:
     gateway:
       default-filters:
-        # Asegura que se reenvíe el header Authorization (por defecto ya se reenvía)
         - PreserveHostHeader
-      routes:
-        - id: ms-solicitudes
-          uri: ${MS_SOLICITUDES_URI:http://localhost:3000}
-          predicates:
-            - Path=/solicitudes/**
-          filters:
-            - StripPrefix=1
-        - id: ms-camiones
-          uri: ${MS_CAMIONES_URI:http://localhost:3001}
-          predicates:
-            - Path=/camiones/**
-          filters:
-            - StripPrefix=1
       globalcors:
         add-to-simple-url-handler-mapping: true
         corsConfigurations:

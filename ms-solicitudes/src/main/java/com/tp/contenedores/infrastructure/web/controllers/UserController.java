@@ -12,7 +12,7 @@ import java.util.List;
 
 @AllArgsConstructor
 @RestController
-@RequestMapping("/api/user") // Prefijo común para todos los endpoints de este controlador
+@RequestMapping("/api/solicitudes/user") // Prefijo común para todos los endpoints de este controlador
 public class UserController {
 
     private final QueryUsuarios queryUsuarios;
