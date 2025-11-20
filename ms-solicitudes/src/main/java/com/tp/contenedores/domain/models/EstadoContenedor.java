@@ -1,5 +1,7 @@
 package com.tp.contenedores.domain.models;
 
+import com.tp.contenedores.domain.exceptions.EstadoContenedorNotFoundException;
+
 import java.util.Objects;
 
 public enum EstadoContenedor {
@@ -17,6 +19,6 @@ public enum EstadoContenedor {
     public static EstadoContenedor fromId(Integer id) {
         if (id == null) return null;
         for (EstadoContenedor p : values()) if (Objects.equals(p.id, id)) return p;
-        throw new IllegalArgumentException("Provincia desconocida id=" + id);
+        throw new EstadoContenedorNotFoundException(id);
     }
 }

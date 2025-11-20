@@ -9,10 +9,12 @@ import jakarta.persistence.Converter;
 @Converter()
 public class EstadoSolicitudMapper implements AttributeConverter<EstadoSolicitud, Integer> {
 
-    @Override public Integer convertToDatabaseColumn(EstadoSolicitud attribute) {
+    @Override
+    public Integer convertToDatabaseColumn(EstadoSolicitud attribute) {
         return attribute == null ? null : attribute.getId();
     }
-    @Override public EstadoSolicitud convertToEntityAttribute(Integer dbData) {
+    @Override
+    public EstadoSolicitud convertToEntityAttribute(Integer dbData) {
         return EstadoSolicitud.fromId(dbData);
     }
 }

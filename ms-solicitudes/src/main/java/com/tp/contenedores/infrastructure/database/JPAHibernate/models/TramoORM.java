@@ -3,6 +3,8 @@ package com.tp.contenedores.infrastructure.database.JPAHibernate.models;
 
 import com.tp.contenedores.domain.models.EstadoTramo;
 import com.tp.contenedores.domain.models.TipoTramo;
+import com.tp.contenedores.infrastructure.database.JPAHibernate.mappers.EstadoTramoMapper;
+import com.tp.contenedores.infrastructure.database.JPAHibernate.mappers.TipoTramoMapper;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Data;
@@ -27,9 +29,11 @@ public class TramoORM {
     private Integer orden;
 
     @Column(name = "tipo_tramo_id")
+    @Convert(converter = TipoTramoMapper.class)
     private TipoTramo tipoTramo;
 
     @Column(name = "estado_tramo_id")
+    @Convert(converter = EstadoTramoMapper.class)
     private EstadoTramo estadoTramo;
 
     @OneToOne

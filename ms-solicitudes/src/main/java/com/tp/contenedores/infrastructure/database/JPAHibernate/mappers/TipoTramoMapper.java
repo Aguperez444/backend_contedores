@@ -7,10 +7,12 @@ import jakarta.persistence.Converter;
 
 @Converter()
 public class TipoTramoMapper implements AttributeConverter<TipoTramo, Integer> {
-    @Override public Integer convertToDatabaseColumn(TipoTramo attribute) {
+    @Override
+    public Integer convertToDatabaseColumn(TipoTramo attribute) {
         return attribute == null ? null : attribute.getId();
     }
-    @Override public TipoTramo convertToEntityAttribute(Integer dbData) {
+    @Override
+    public TipoTramo convertToEntityAttribute(Integer dbData) {
         return TipoTramo.fromId(dbData);
     }
 }

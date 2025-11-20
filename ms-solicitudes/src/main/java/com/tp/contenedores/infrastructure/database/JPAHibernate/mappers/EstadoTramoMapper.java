@@ -6,10 +6,12 @@ import jakarta.persistence.Converter;
 
 @Converter()
 public class EstadoTramoMapper implements AttributeConverter<EstadoTramo, Integer> {
-    @Override public Integer convertToDatabaseColumn(EstadoTramo attribute) {
+    @Override
+    public Integer convertToDatabaseColumn(EstadoTramo attribute) {
         return attribute == null ? null : attribute.getId();
     }
-    @Override public EstadoTramo convertToEntityAttribute(Integer dbData) {
+    @Override
+    public EstadoTramo convertToEntityAttribute(Integer dbData) {
         return EstadoTramo.fromId(dbData);
     }
 }
