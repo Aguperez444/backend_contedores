@@ -4,10 +4,10 @@ import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 
 @SpringBootApplication
-public class ContenedoresApplication {
+public class MSSolicitudes {
 
     public static void main(String[] args) {
-        SpringApplication.run(ContenedoresApplication.class, args);
+        SpringApplication.run(MSSolicitudes.class, args);
     }
 
 }
