@@ -25,4 +25,10 @@ public class QueryTarifaBase {
     public TarifaBase findById(Integer id) {
         return tarifaBaseRepository.findById(id).orElseThrow(() -> new TarifaBaseNotFoundException(id));
     }
+
+    @Transactional(readOnly = true)
+    public TarifaBase findByParameters(Double volumenContenedorLts, Double pesoContenedorToneladas){
+        return this.tarifaBaseRepository.findByParameters(volumenContenedorLts, pesoContenedorToneladas);
+    }
+
 }

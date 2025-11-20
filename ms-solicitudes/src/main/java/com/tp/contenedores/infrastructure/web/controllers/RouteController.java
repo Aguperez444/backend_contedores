@@ -25,7 +25,9 @@ public class RouteController {
                 req.getCalleOrigen(), req.getAlturaOrigen(), req.getCiudadOrigenId(),
                 req.getDestinoLng(),
                 req.getDestinoLat(),
-                req.getCalleDestino(), req.getAlturaDestino(), req.getCiudadDestinoId()
+                req.getCalleDestino(), req.getAlturaDestino(), req.getCiudadDestinoId(),
+                req.getContenedorId()
+
         );
     }
 

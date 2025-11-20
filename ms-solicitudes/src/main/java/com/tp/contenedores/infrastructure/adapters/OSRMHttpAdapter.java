@@ -1,4 +1,4 @@
-package com.tp.contenedores.domain.service;
+package com.tp.contenedores.infrastructure.adapters;
 
 import com.tp.contenedores.application.ports.IOSRMAdapter;
 import com.tp.contenedores.infrastructure.web.DTO.response.OSRM.OSRMRouteResponse;

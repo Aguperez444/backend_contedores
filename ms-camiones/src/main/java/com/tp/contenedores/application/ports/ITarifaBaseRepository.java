@@ -13,4 +13,5 @@ public interface ITarifaBaseRepository {
     TarifaBase update(TarifaBase tarifaBase);
     void delete(TarifaBase tarifaBase);
     List<TarifaBase> findAll();
+    TarifaBase findByParameters(Double volumenContenedorLts, Double pesoContenedorToneladas);
 }

@@ -21,7 +21,7 @@ public class TarifaBaseController {
     private final QueryTarifaBase queryTarifaBase;
     private final UpdateTarifaBase updateTarifaBase;
 
-    @PostMapping() // POST http://localhost:3000/api/tarifa_base
+    @PostMapping() // POST http://localhost:8083/api/tarifa_base
     public TarifaBase createNew(@RequestBody CreateTarifaBaseRequest request) {
 
         return this.createTarifaBase.execute(request.getCostoKm(), request.getCostoLitros(),
@@ -29,13 +29,13 @@ public class TarifaBaseController {
 
     }
 
-    @GetMapping() // GET http://localhost:3000/api/tarifa_base
+    @GetMapping() // GET http://localhost:8083/api/tarifa_base
     public List<TarifaBase> getAll() {
         return this.queryTarifaBase.getAll();
     }
 
 
-    @GetMapping("/{id}") // GET http://localhost:3000/api/tarifa_base
+    @GetMapping("/{id}") // GET http://localhost:8083/api/tarifa_base
     public TarifaBase findById(@PathVariable Integer id) {
         return this.queryTarifaBase.findById(id);
     }
@@ -45,6 +45,11 @@ public class TarifaBaseController {
     public TarifaBase update(@RequestBody UpdateTarifaBaseRequest request) {
         return this.updateTarifaBase.execute(request.getTarifaBaseId(),request.getCostoKm(),
                 request.getCostoLitros(), request.getCostoGestionTramo());
+    }
+
+    @GetMapping("/find/{pesoTon}/{volLts}")
+    public TarifaBase findByParameters(@PathVariable Double pesoTon, @PathVariable Double volLts){
+        return this.queryTarifaBase.findByParameters(volLts, pesoTon);
     }
 
 }
