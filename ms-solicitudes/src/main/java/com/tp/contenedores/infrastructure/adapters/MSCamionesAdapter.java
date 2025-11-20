@@ -1,6 +1,7 @@
 package com.tp.contenedores.infrastructure.adapters;
 
 import com.tp.contenedores.application.ports.IMSCamionesAdapter;
+import com.tp.contenedores.infrastructure.web.DTO.response.MSCamiones.CamionResponse;
 import com.tp.contenedores.infrastructure.web.DTO.response.MSCamiones.TarifaBaseResponse;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.web.client.RestTemplateBuilder;
@@ -31,6 +32,36 @@ public class MSCamionesAdapter implements IMSCamionesAdapter {
         } catch (RestClientException e) {
             throw new RuntimeException("Error al consultar tarifa base en MS-Camiones", e);
     }
+    }
+
+    @Override
+    public Boolean existsCamion(Integer camionId) {
+        try {
+            String url = String.format("%s/camion/exists/%s", msCamionesUrl, camionId);
+            return restTemplate.getForObject(url, Boolean.class);
+        }catch (RestClientException e) {
+            throw new RuntimeException("Error al consultar por camiones en MS-Camiones", e);
+        }
+    }
+
+    @Override
+    public TarifaBaseResponse findTarifaBaseById(Integer id) {
+        try {
+            String url = String.format("%s/tarifa_base/%s", msCamionesUrl, id);
+            return restTemplate.getForObject(url, TarifaBaseResponse.class);
+        } catch (RestClientException e) {
+            throw new RuntimeException("Error al consultar tarifa base en MS-Camiones", e);
+        }
+    }
+
+    @Override
+    public CamionResponse findCamionById(Integer id) {
+        try {
+            String url = String.format("%s/camion/%s", msCamionesUrl, id);
+            return restTemplate.getForObject(url, CamionResponse.class);
+        } catch (RestClientException e) {
+            throw new RuntimeException("Error al consultar camion en MS-Camiones", e);
+        }
     }
 
 }

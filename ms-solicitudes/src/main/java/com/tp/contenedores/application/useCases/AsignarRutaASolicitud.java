@@ -5,17 +5,16 @@ import com.tp.contenedores.domain.exceptions.SolicitudNotFoundException;
 import com.tp.contenedores.domain.models.Ruta;
 import com.tp.contenedores.domain.models.Solicitud;
 import jakarta.transaction.Transactional;
+import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Service;
 import java.util.Optional;
 
 @Service
+@AllArgsConstructor
 public class AsignarRutaASolicitud {
 
     private final ISolicitudRepository solicitudRepositoryImpl;
 
-    public AsignarRutaASolicitud(ISolicitudRepository solicitudRepositoryImpl){
-        this.solicitudRepositoryImpl = solicitudRepositoryImpl;
-    }
 
     @Transactional
     public Solicitud execute(Integer solicitudId, Ruta ruta){
@@ -25,10 +24,11 @@ public class AsignarRutaASolicitud {
         //Busco la solicitud con el id
         Optional<Solicitud> solicitud = solicitudRepositoryImpl.findById(solicitudId);
         if (solicitud.isEmpty()){throw new SolicitudNotFoundException(solicitudId);}
+        Solicitud solicitudActualizada = solicitud.get();
 
         //Asigno la ruta a la solicitud
-        Solicitud solicitudActualizada = solicitud.get();
         solicitudActualizada.setRuta(ruta);
+
         //Retorno la solicitud actualizada
         return solicitudRepositoryImpl.update(solicitudActualizada);
 

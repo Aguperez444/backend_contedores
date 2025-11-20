@@ -1,11 +1,7 @@
 package com.tp.contenedores.infrastructure.web.controllers;
 
 import com.tp.contenedores.application.useCases.ConsultarRutasTentativas;
-import com.tp.contenedores.application.useCases.RegistrarFinTramo;
-import com.tp.contenedores.application.useCases.RegistrarInicioTramo;
 import com.tp.contenedores.domain.models.Ruta;
-import com.tp.contenedores.domain.models.Tramo;
-import com.tp.contenedores.infrastructure.web.DTO.request.EstadoTramoRequest;
 import com.tp.contenedores.infrastructure.web.DTO.request.GetRutasTentativasRequest;
 import lombok.AllArgsConstructor;
 import org.springframework.http.ResponseEntity;

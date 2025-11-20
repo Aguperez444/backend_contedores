@@ -11,6 +11,6 @@ public class Deposito {
     private String calle;
     private String altura;
     private Ciudad ciudad;
-    private double costoEstadia;
+    private Double costoEstadia;
     private GeoLocalizacion localizacion;
 }

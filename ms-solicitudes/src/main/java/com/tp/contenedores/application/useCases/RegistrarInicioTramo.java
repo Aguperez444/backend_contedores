@@ -1,54 +1,45 @@
 package com.tp.contenedores.application.useCases;
 
 import com.tp.contenedores.application.ports.ITramoRepository;
-import com.tp.contenedores.domain.exceptions.SolicitudNotFoundException;
+import com.tp.contenedores.domain.exceptions.NullIdException;
 import com.tp.contenedores.domain.exceptions.TramoNotFoundException;
 import com.tp.contenedores.domain.models.EstadoTramo;
-import com.tp.contenedores.domain.models.Solicitud;
 import com.tp.contenedores.domain.models.Tramo;
-import com.tp.contenedores.infrastructure.database.JPAHibernate.repositories.SolicitudRepositoryImpl;
+import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.Date;
+import java.util.Optional;
 
 @Service
+@AllArgsConstructor
 public class RegistrarInicioTramo {
 
     private final ITramoRepository tramoRepository;
-    private final SolicitudRepositoryImpl solicitudRepositoryImpl;
-
-    public RegistrarInicioTramo(ITramoRepository tramoRepository, SolicitudRepositoryImpl solicitudRepositoryImpl){
-        this.tramoRepository = tramoRepository;
-        this.solicitudRepositoryImpl = solicitudRepositoryImpl;
-    }
 
     //Este useCase NO recibe fechaActual ni estadoId
     //los toma del propio sistema
     @Transactional
-    public Tramo execute (Integer solicitudId, Integer tramoId){
+    public Tramo execute (Integer tramoId){
 
-        //Verifico que no son nulos
-        if(solicitudId == null || tramoId == null){
-            throw new NullPointerException("SolicitudId o tramoId es null");
-        }
-
-        //Busco la solicitud con el id
-        Solicitud solicitud = solicitudRepositoryImpl.findById(solicitudId)
-                .orElseThrow(() -> new SolicitudNotFoundException(solicitudId));
+        //Verifico que no son nulos los Id
+        if(tramoId == null){throw new NullIdException("TramoId es null");}
 
         //Busco el tramo con el id y actualizo su estado
-        Tramo tramo = getTramo(tramoId, solicitud);
+        Tramo tramo = obtenerTramoActualizado(tramoId);
 
         //Guardar y retornar
         return tramoRepository.update(tramo);
     }
 
-    private static Tramo getTramo(Integer tramoId, Solicitud solicitud) {
-        Tramo tramo = solicitud.getRuta().getTramos().get(tramoId);
-        if (tramo == null){
+    private  Tramo obtenerTramoActualizado(Integer tramoId) {
+        //Tramo tramo = solicitud.getRuta().getTramos().get(tramoId);
+        Optional<Tramo> tramoOpt = tramoRepository.findById(tramoId);
+        if (tramoOpt.isEmpty()){
             throw new TramoNotFoundException(tramoId);
         }
+        Tramo tramo = tramoOpt.get();
 
         //Setear FechaHoraInicio, obteniéndola del sistema
         tramo.setFechaHoraInicioReal(new Date());

@@ -11,10 +11,10 @@ public class TramoDTOMapper {
         return new Tramo(
                 null,  // tramoId
                 dto.getOrden(),
-                TipoTramo.valueOf(dto.getTipoTramo()),     // o como lo tengas definido
+                TipoTramo.valueOf(dto.getTipoTramo()),
                 EstadoTramo.valueOf(dto.getEstadoTramo()),
-                GeoLocalizacionDTOMapper.toDomain(dto.getLocalizacionOrigen()),
-                GeoLocalizacionDTOMapper.toDomain(dto.getLocalizacionDestino()),
+                GeoLocalizacionDTOMapper.toDomain(dto.getOrigen()),
+                GeoLocalizacionDTOMapper.toDomain(dto.getDestino()),
                 dto.getCostoEstimado(),
                 dto.getCostoReal(),
                 dto.getTarifaId(),
@@ -22,7 +22,9 @@ public class TramoDTOMapper {
                 dto.getFechaHoraFinEstimada(),
                 null,
                 null,
-                null
+                null,
+                DepositoDtoMapper.toDomain(dto.getDepositoOrigen()),
+                DepositoDtoMapper.toDomain(dto.getDepositoDestino())
         );
     }
 }

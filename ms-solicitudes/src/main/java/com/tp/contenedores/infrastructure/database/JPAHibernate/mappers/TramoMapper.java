@@ -25,7 +25,9 @@ public class TramoMapper {
                 tramoORM.getFechaHoraFinEstimada(),
                 tramoORM.getFechaHoraInicioReal(),
                 tramoORM.getFechaHoraFinReal(),
-                tramoORM.getCamionId()
+                tramoORM.getCamionId(),
+                DepositoMapper.toDomain(tramoORM.getDepositoOrigen()),
+                DepositoMapper.toDomain(tramoORM.getDepositoDestino())
 
         );
     }
@@ -46,7 +48,9 @@ public class TramoMapper {
                 tramo.getFechaHoraFinEstimada(),
                 tramo.getFechaHoraInicioReal(),
                 tramo.getFechaHoraFinReal(),
-                tramo.getCamionId()
+                tramo.getCamionId(),
+                DepositoMapper.toORM(tramo.getDepositoOrigen()),
+                DepositoMapper.toORM(tramo.getDepositoDestino())
         );
 
     }

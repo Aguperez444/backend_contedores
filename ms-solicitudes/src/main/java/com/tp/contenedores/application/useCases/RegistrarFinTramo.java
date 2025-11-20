@@ -1,78 +1,90 @@
 package com.tp.contenedores.application.useCases;
 
-import com.tp.contenedores.application.ports.ISolicitudRepository;
+import com.tp.contenedores.application.ports.IMSCamionesAdapter;
 import com.tp.contenedores.application.ports.ITramoRepository;
-import com.tp.contenedores.domain.exceptions.SolicitudNotFoundException;
+import com.tp.contenedores.domain.exceptions.NullIdException;
 import com.tp.contenedores.domain.exceptions.TramoNotFoundException;
 import com.tp.contenedores.domain.models.EstadoTramo;
-import com.tp.contenedores.domain.models.Solicitud;
 import com.tp.contenedores.domain.models.TipoTramo;
 import com.tp.contenedores.domain.models.Tramo;
+import com.tp.contenedores.infrastructure.web.DTO.response.MSCamiones.CamionResponse;
+import com.tp.contenedores.infrastructure.web.DTO.response.MSCamiones.TarifaBaseResponse;
+import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.Date;
+import java.util.Optional;
 
 @Service
+@AllArgsConstructor
 public class RegistrarFinTramo {
 
     private final ITramoRepository tramoRepository;
-    private final ISolicitudRepository solicitudRepositoryImpl;
     private final CalcularCostoTotalEntrega calcularCostoTotalEntrega;
-
-    public RegistrarFinTramo(ITramoRepository tramoRepository,
-                             ISolicitudRepository solicitudRepositoryImpl,
-                             CalcularCostoTotalEntrega calcularCostoTotalEntrega){
-        this.tramoRepository = tramoRepository;
-        this.solicitudRepositoryImpl = solicitudRepositoryImpl;
-        this.calcularCostoTotalEntrega = calcularCostoTotalEntrega;
-    }
+    private final IMSCamionesAdapter msCamionesAdapter;
 
     //este useCase NO recibe fechaActual ni estadoId
     //los toma del propio sistema
     @Transactional
-    public Tramo execute (Integer solicitudId, Integer tramoId){
+    public Tramo execute (Integer solicitudId, Integer tramoId, Double ltsConsumidos, Double DistanciaRecorridaKm){
 
         //Verifico que no son nulos
-        if(solicitudId == null || tramoId == null){throw new NullPointerException("SolicitudId o tramoId es null");}
+        if (solicitudId == null ){throw new NullIdException("SolicitudId es null");}
+        if (tramoId == null){throw new NullIdException("TramoId es null");}
 
-        //Busco la solicitud con el id
-        Solicitud solicitud = solicitudRepositoryImpl.findById(solicitudId).orElseThrow(() -> new SolicitudNotFoundException(solicitudId));
+        //Busco el tramo con el ID y actualizar su estado y fechaFin real
+        Tramo tramo = getTramo(tramoId);
 
-        //Busco el tramo con el id
-        Tramo tramo = getTramo(tramoId, solicitud);
+        // calcular el costo real del tramo y asignárselo
+        tramo.setCostoReal(calcularCostoRealTramo(DistanciaRecorridaKm, ltsConsumidos, tramo));
 
-        //guardar y retornar
+        //guardar
         Tramo tramoActualizado = tramoRepository.update(tramo);
 
-        //Si es el último tramo (llega a destino), calcular costo total
-        if (tramo.getTipoTramo() == TipoTramo.OrigenDestino ||
-            tramo.getTipoTramo() == TipoTramo.DepositoDestino) {
+
+        TipoTramo tipoTramo = tramoActualizado.getTipoTramo();
+
+
+        // si es del tipo origenDestino o DepositoDestino, entonces significa que ya se completó la ruta entera
+        // esto implica realizar los cálculos del tiempo real y del costo real de la solicitud
+        if (tipoTramo == TipoTramo.OrigenDestino || tipoTramo == TipoTramo.DepositoDestino){
             calcularCostoTotalEntrega.execute(solicitudId);
         }
-
         return tramoActualizado;
     }
 
-    private static Tramo getTramo(Integer tramoId, Solicitud solicitud) {
-        Tramo tramo = solicitud.getRuta().getTramos().get(tramoId);
-        if (tramo == null){throw new TramoNotFoundException(tramoId);}
+    private Tramo getTramo(Integer tramoId) {
+        //Tramo tramo = solicitud.getRuta().getTramos().get(tramoId);
 
-        //setear FechaHoraFin, obteniendola del sistema
+        // busco el tramo en la BDD
+        Optional<Tramo> tramoOpt = tramoRepository.findById(tramoId);
+        if (tramoOpt.isEmpty()){throw new TramoNotFoundException(tramoId);}
+        Tramo tramo = tramoOpt.get();
+
+        // setear FechaHoraFin, obteniéndola del sistema
         tramo.setFechaHoraFinReal(new Date());
 
-        //setear estado
-        //solo si es de tipo algo-DESTINO, cambia a Realizado
-        //si es de tipo Deposito-Deposito, cambia a Realizado (está en un depósito intermedio)
-        if (tramo.getTipoTramo() == TipoTramo.OrigenDestino ||
-                tramo.getTipoTramo() == TipoTramo.DepositoDestino ||
-                tramo.getTipoTramo() == TipoTramo.DepositoDeposito ){
-            tramo.setEstadoTramo(EstadoTramo.Realizado);
-        } else if (tramo.getTipoTramo() == TipoTramo.OrigenDeposito) {
-            // Si es de Origen a Depósito, el tramo está realizado (llegó al depósito)
-            tramo.setEstadoTramo(EstadoTramo.Realizado);
-        }
+        // setear estado
+        tramo.setEstadoTramo(EstadoTramo.Realizado);
 
         return tramo;
 }
+
+
+    private Double calcularCostoRealTramo(Double distanciaRecorridaKm, Double ltsConsumidos, Tramo tramo){
+
+        TarifaBaseResponse tarifaBase = msCamionesAdapter.findTarifaBaseById(tramo.getTarifaId());
+
+        CamionResponse camion = msCamionesAdapter.findCamionById(tramo.getCamionId());
+
+        Double costoReal = 0.0;
+
+        costoReal += distanciaRecorridaKm * camion.getCostoBasePorKm();
+        costoReal += ltsConsumidos * tarifaBase.getCostoLitros();
+        costoReal += tarifaBase.getCostoGestionTramo();
+
+        return costoReal;
+    }
+
 }

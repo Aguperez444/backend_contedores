@@ -1,19 +1,16 @@
 package com.tp.contenedores.application.useCases;
 
-import com.tp.contenedores.application.ports.ICiudadRepository;
-import com.tp.contenedores.application.ports.IClienteRepository;
+
 import com.tp.contenedores.application.ports.ISolicitudRepository;
 import com.tp.contenedores.domain.exceptions.CiudadNotFoundException;
 import com.tp.contenedores.domain.exceptions.ClienteNotFoundException;
-import com.tp.contenedores.domain.exceptions.NullIdException;
 import com.tp.contenedores.domain.models.*;
 import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Service;
-
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
-import java.util.Optional;
+
 
 @Service
 @AllArgsConstructor

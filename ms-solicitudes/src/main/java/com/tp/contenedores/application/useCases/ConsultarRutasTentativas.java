@@ -66,7 +66,8 @@ public class ConsultarRutasTentativas {
             // No es conveniente pasar por ningún depósito entre origen y destino
             int orden = 1;
             TipoTramo tipoTramo = TipoTramo.OrigenDestino; // Asignar el tipo de tramo correspondiente
-            List<ResultadoTramoResponse> resultadoTramoList = calcularTramos(origen, destino, orden, tipoTramo, contenedor);
+            List<ResultadoTramoResponse> resultadoTramoList = calcularTramos(origen, destino, orden, tipoTramo,
+                    contenedor, null, null);
 
             procesarTramos(tramosPorRuta, distanciaPorRuta, tiempoPorRuta, resultadoTramoList);
 
@@ -76,7 +77,9 @@ public class ConsultarRutasTentativas {
 
             // se asigna el tipo tramo correspondiente
             TipoTramo tipoTramo = TipoTramo.OrigenDeposito;
-            List<ResultadoTramoResponse> resultadoTramos = calcularTramos(origen, depositosConvenientes.getFirst().getLocalizacion(), ordenTramo, tipoTramo, contenedor);
+            List<ResultadoTramoResponse> resultadoTramos = calcularTramos(origen,
+                    depositosConvenientes.getFirst().getLocalizacion(), ordenTramo, tipoTramo, contenedor,
+                    null, depositosConvenientes.getFirst());
 
             procesarTramos(tramosPorRuta, distanciaPorRuta, tiempoPorRuta, resultadoTramos);
             // bucle para los tramos intermedios
@@ -92,9 +95,12 @@ public class ConsultarRutasTentativas {
                 }
 
                 // calcular tramos posibles entre depósito actual y siguiente
-                resultadoTramos = calcularTramos(depositosConvenientes.get(i).getLocalizacion(),
+                resultadoTramos = calcularTramos(
+                        depositosConvenientes.get(i).getLocalizacion(),
                         depositosConvenientes.get(i + 1).getLocalizacion(),
-                        ordenTramo, tipoTramo, contenedor, fechasFinAnteriores);
+                        ordenTramo, tipoTramo, contenedor,
+                        depositosConvenientes.get(i), depositosConvenientes.get(i+1),
+                        fechasFinAnteriores);
 
                 procesarTramos(tramosPorRuta, distanciaPorRuta, tiempoPorRuta, resultadoTramos);
             }
@@ -110,7 +116,7 @@ public class ConsultarRutasTentativas {
 
             // se calcula el tramo final
             resultadoTramos = calcularTramos(depositosConvenientes.getLast().getLocalizacion(),
-                    destino, ordenTramo, tipoTramo, contenedor, fechasFinAnteriores);
+                    destino, ordenTramo, tipoTramo, contenedor, depositosConvenientes.getLast(), null, fechasFinAnteriores);
 
             procesarTramos(tramosPorRuta, distanciaPorRuta, tiempoPorRuta, resultadoTramos);
         }
@@ -144,12 +150,14 @@ public class ConsultarRutasTentativas {
     }
 
     private List<ResultadoTramoResponse> calcularTramos(GeoLocalizacion pto1, GeoLocalizacion pto2, int orden,
-                                                        TipoTramo tipoTramo, Contenedor contenedor){
-        return calcularTramos(pto1, pto2, orden, tipoTramo, contenedor, null);
+                                                        TipoTramo tipoTramo, Contenedor contenedor,
+                                                        Deposito depositoOrigen, Deposito depositoDestino){
+        return calcularTramos(pto1, pto2, orden, tipoTramo, contenedor, depositoOrigen, depositoDestino, null);
     }
 
     private List<ResultadoTramoResponse> calcularTramos(GeoLocalizacion pto1, GeoLocalizacion pto2, int orden,
-                                                        TipoTramo tipoTramo, Contenedor contenedor, List<Date> fechasAnteriores){
+                                                        TipoTramo tipoTramo, Contenedor contenedor, Deposito depositoOrigen,
+                                                        Deposito depositoDestino, List<Date> fechasAnteriores){
 
         String coordenadas = crearCoordenadasOSRM.crearCoordenadas(pto1, pto2);
         OSRMRouteResponse tramoOSRM = osrmAdapter.consultarRuta(coordenadas);
@@ -186,7 +194,7 @@ public class ConsultarRutasTentativas {
             Tramo tramo = new Tramo(
                     null, orden, tipoTramo, estadoTramo, pto1, pto2, costoEstimado, null,
                     tarifaBase.getTarifaBaseId(), fechaInicioEstimada, fechaFinEstimada,
-                    null, null, null
+                    null, null, null, depositoOrigen, depositoDestino
             );
             // creo el nuevo tramo
             ResultadoTramoResponse nuevoTramo = new ResultadoTramoResponse(tramo, distancia, duracion);

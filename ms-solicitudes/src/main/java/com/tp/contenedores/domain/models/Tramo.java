@@ -22,4 +22,6 @@ public class Tramo {
     private Date fechaHoraInicioReal;
     private Date fechaHoraFinReal;
     private Integer camionId;
+    private Deposito depositoOrigen;
+    private Deposito depositoDestino;
 }

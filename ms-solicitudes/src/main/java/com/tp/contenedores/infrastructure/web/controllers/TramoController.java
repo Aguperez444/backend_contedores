@@ -25,15 +25,17 @@ public class TramoController {
         this.asignarCamionATramo = asignarCamionATramo;
     }
 
-    @PutMapping("/inicio")
-    public ResponseEntity<Tramo> iniciarTramo(@RequestBody EstadoTramoRequest req){
-        Tramo tramoActualizado = registrarInicioTramo.execute(req.getSolicitudId(), req.getTramoId());
+    @PutMapping("/inicio/{idTramo}")
+    public ResponseEntity<Tramo> iniciarTramo(@PathVariable Integer idTramo){
+        Tramo tramoActualizado = registrarInicioTramo.execute(idTramo);
         return ResponseEntity.ok(tramoActualizado);
     }
 
     @PutMapping("/fin")
     public ResponseEntity<Tramo> finalizarTramo(@RequestBody EstadoTramoRequest req){
-        Tramo tramoActualizado = registrarFinTramo.execute(req.getSolicitudId(), req.getTramoId());
+        Tramo tramoActualizado = registrarFinTramo.execute(req.getSolicitudId(), req.getTramoId(),
+                req.getLtsCombustibleConsumido(), req.getDistanciaRecorridaKm());
+
         return ResponseEntity.ok(tramoActualizado);
     }
 

@@ -1,6 +1,5 @@
 package com.tp.contenedores.domain.models;
 
-import com.tp.contenedores.infrastructure.database.JPAHibernate.models.GeoLocalizacionORM;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import java.util.List;

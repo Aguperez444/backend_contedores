@@ -67,5 +67,13 @@ public class TramoORM {
 
     @Column(name = "camion_id")
     private Integer camionId;
+
+    @ManyToOne(cascade = CascadeType.ALL)
+    @JoinColumn(name = "deposito_origen_id")
+    private DepositoORM depositoOrigen;
+
+    @ManyToOne(cascade = CascadeType.ALL)
+    @JoinColumn(name = "deposito_destino_id")
+    private DepositoORM depositoDestino;
 }
 

@@ -7,11 +7,11 @@ import java.util.Date;
 @Data
 public class TramoDTO {
     private Integer orden;
-    private String tipoTramo;          // podés usar String o un enum según tu dominio
+    private String tipoTramo;
     private String estadoTramo;
 
-    private GeoLocalizacionDTO localizacionOrigen;
-    private GeoLocalizacionDTO localizacionDestino;
+    private GeoLocalizacionDTO origen;
+    private GeoLocalizacionDTO destino;
 
     private Double costoEstimado;
     private Double costoReal;
@@ -20,6 +20,8 @@ public class TramoDTO {
 
     private Date fechaHoraInicioEstimada;
     private Date fechaHoraFinEstimada;
+    private DepositoDTO depositoOrigen;
+    private DepositoDTO depositoDestino;
 
 }
 

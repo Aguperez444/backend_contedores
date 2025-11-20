@@ -38,4 +38,7 @@ public class CamionController {
 
     @GetMapping("/{id}")
     public Camion findById(@PathVariable Integer id){return this.queryCamion.findById(id);}
+
+    @GetMapping("exists/{id}")
+    public boolean exists(@PathVariable Integer id){return this.queryCamion.findById(id) != null;}
 }

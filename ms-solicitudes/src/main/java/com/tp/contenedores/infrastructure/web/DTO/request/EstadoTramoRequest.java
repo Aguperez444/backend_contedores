@@ -6,4 +6,6 @@ import lombok.Data;
 public class EstadoTramoRequest {
     private Integer solicitudId;
     private Integer tramoId;
+    private Double ltsCombustibleConsumido;
+    private Double distanciaRecorridaKm;
 }

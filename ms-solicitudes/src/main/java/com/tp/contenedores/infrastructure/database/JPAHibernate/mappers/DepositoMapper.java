@@ -9,7 +9,7 @@ public class DepositoMapper {
     private DepositoMapper() {}
 
     public static Deposito toDomain(DepositoORM depositoORM) {
-        Objects.requireNonNull(depositoORM, "DepositoORM es null");
+        if (depositoORM == null) {return null;}
         return new Deposito(
                 depositoORM.getDepositoId(),
                 depositoORM.getNombre(),
@@ -22,7 +22,7 @@ public class DepositoMapper {
     }
 
     public static DepositoORM toORM(Deposito deposito) {
-        Objects.requireNonNull(deposito, "Deposito es null");
+        if (deposito == null) {return null;}
         return new DepositoORM(
                 deposito.getDepositoId(),
                 deposito.getNombre(),

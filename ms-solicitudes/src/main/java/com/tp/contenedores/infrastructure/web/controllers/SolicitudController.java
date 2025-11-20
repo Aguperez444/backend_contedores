@@ -7,7 +7,6 @@ import com.tp.contenedores.domain.models.Solicitud;
 import com.tp.contenedores.infrastructure.web.DTO.Mappers.RutaDTOMapper;
 import com.tp.contenedores.infrastructure.web.DTO.request.AsignarRutaASolicitudRequest;
 import com.tp.contenedores.infrastructure.web.DTO.request.CreateSolicitudRequest;
-import com.tp.contenedores.infrastructure.web.DTO.request.Ruta.RutaDTO;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -25,7 +24,7 @@ public class SolicitudController {
         this.asignarRutaASolicitud = asignarRutaASolicitud;
     }
 
-    @PostMapping
+    @PostMapping()
     public Solicitud createNewSolicitud(@RequestBody CreateSolicitudRequest request){
 
         return registrarSolicitudTraslado.execute(
