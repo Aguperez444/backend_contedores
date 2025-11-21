@@ -1,14 +1,14 @@
 package com.tp.contenedores.infrastructure.web.controllers;
 
-import com.tp.contenedores.application.useCases.ConsultarEstadoContenedor;
-import com.tp.contenedores.application.useCases.CreateContenedor;
-import com.tp.contenedores.application.useCases.DeleteContenedor;
-import com.tp.contenedores.application.useCases.UpdateContenedor;
+import com.tp.contenedores.application.useCases.*;
 import com.tp.contenedores.domain.models.Contenedor;
 import com.tp.contenedores.infrastructure.web.DTO.request.CreateContenedorRequest;
 import com.tp.contenedores.infrastructure.web.DTO.request.UpdateContenedorRequest;
+import com.tp.contenedores.infrastructure.web.DTO.response.ContenedorEstadoUbicacionResponse;
 import lombok.AllArgsConstructor;
 import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
 
 @RestController
 @RequestMapping("/api/solicitudes/container")
@@ -19,10 +19,11 @@ public class ContainerController {
     private final CreateContenedor createContenedor;
     private final UpdateContenedor updateContenedor;
     private final DeleteContenedor deleteContenedor;
+    private final ConsultarContenedoresPendientesDeEntrega consultarContenedoresPendientesDeEntrega;
 
     @GetMapping("/state")
-    public String getEstado(@RequestParam Integer contenedorid) {
-        return consultarEstadoContenedor.getEstado(contenedorid);
+    public String getEstado(@RequestParam Integer contenedorId) {
+        return consultarEstadoContenedor.getEstado(contenedorId);
     }
 
     @PostMapping
@@ -37,6 +38,11 @@ public class ContainerController {
         double pesoToneladas = request.getPesoToneladas();
         double volumenLts = request.getVolumenLts();
         return updateContenedor.updateContenedor(request.getId(), pesoToneladas, volumenLts);
+    }
+
+    @GetMapping("/pendientes")
+    public List<ContenedorEstadoUbicacionResponse> getContenedoresPendientesEntrega(){
+        return this.consultarContenedoresPendientesDeEntrega.execute();
     }
 
     @DeleteMapping("/{id}")

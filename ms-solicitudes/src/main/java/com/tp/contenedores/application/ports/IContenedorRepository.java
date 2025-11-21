@@ -12,5 +12,4 @@ public interface IContenedorRepository {
     Contenedor update(Contenedor contenedor);
     void deleteById(Integer id);
     List<Contenedor> findAll();
-
 }

@@ -10,4 +10,5 @@ public interface ISolicitudRepository {
     Solicitud createNew(Solicitud solicitud);
     Solicitud update(Solicitud solicitud);
     List<Solicitud> findAll();
+    Solicitud findByContenedor(Integer idContenedor);
 }

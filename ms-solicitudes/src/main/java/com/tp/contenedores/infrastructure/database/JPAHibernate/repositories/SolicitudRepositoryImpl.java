@@ -121,4 +121,14 @@ public class SolicitudRepositoryImpl implements ISolicitudRepository {
                 .map(SolicitudMapper::toDomain)
                 .collect(Collectors.toList());
     }
+
+    @Override
+    public Solicitud findByContenedor(Integer idContenedor) {
+        SolicitudORM result = em.createQuery(
+                "SELECT s FROM SolicitudORM s WHERE s.contenedor.contenedorId = :idContenedor",
+                SolicitudORM.class)
+                .setParameter("idContenedor", idContenedor)
+                .getSingleResult();
+        return SolicitudMapper.toDomain(result);
+    }
 }
