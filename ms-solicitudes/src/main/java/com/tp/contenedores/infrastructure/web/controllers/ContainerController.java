@@ -7,24 +7,18 @@ import com.tp.contenedores.application.useCases.UpdateContenedor;
 import com.tp.contenedores.domain.models.Contenedor;
 import com.tp.contenedores.infrastructure.web.DTO.request.CreateContenedorRequest;
 import com.tp.contenedores.infrastructure.web.DTO.request.UpdateContenedorRequest;
+import lombok.AllArgsConstructor;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping("/api/solicitudes/container")
+@AllArgsConstructor
 public class ContainerController {
 
     private final ConsultarEstadoContenedor consultarEstadoContenedor ;
     private final CreateContenedor createContenedor;
     private final UpdateContenedor updateContenedor;
     private final DeleteContenedor deleteContenedor;
-
-    public ContainerController(ConsultarEstadoContenedor consultarEstadoContenedor, CreateContenedor createContenedor,
-                               UpdateContenedor updateContenedor, DeleteContenedor deleteContenedor) {
-        this.consultarEstadoContenedor = consultarEstadoContenedor;
-        this.createContenedor = createContenedor;
-        this.updateContenedor = updateContenedor;
-        this.deleteContenedor = deleteContenedor;
-    }
 
     @GetMapping("/state")
     public String getEstado(@RequestParam Integer contenedorid) {

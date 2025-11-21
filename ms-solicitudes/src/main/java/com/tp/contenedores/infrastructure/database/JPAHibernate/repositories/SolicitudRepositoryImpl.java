@@ -38,31 +38,6 @@ public class SolicitudRepositoryImpl implements ISolicitudRepository {
         return SolicitudMapper.toDomain(orm);
     }
 
-    /*
-    @Override
-    public Solicitud update(Solicitud Solicitud) {
-        // Buscar la solicitud existente en la base de datos
-        SolicitudORM existingOrm = em.find(SolicitudORM.class, Solicitud.getSolicitudId());
-        if (existingOrm == null) {
-            throw new SolicitudNotFoundException(Solicitud.getSolicitudId());
-        }
-        // Convertir el domain a ORM
-        SolicitudORM newOrm = SolicitudMapper.toORM(Solicitud);
-
-        // Actualizar los campos de la solicitud existente
-        existingOrm.setRuta(newOrm.getRuta());
-        existingOrm.setCostoEstimado(newOrm.getCostoEstimado());
-        existingOrm.setCostoReal(newOrm.getCostoReal());
-        existingOrm.setTiempoEstimado(newOrm.getTiempoEstimado());
-        existingOrm.setTiempoReal(newOrm.getTiempoReal());
-
-        // Merge de la entidad existente (con cascade, persistirá la ruta y tramos)
-        SolicitudORM merged = em.merge(existingOrm);
-        em.flush();
-        return SolicitudMapper.toDomain(merged);
-    }
-    */
-
     @Override
     public Solicitud update(Solicitud Solicitud) {
         // Buscar la solicitud existente en la base de datos

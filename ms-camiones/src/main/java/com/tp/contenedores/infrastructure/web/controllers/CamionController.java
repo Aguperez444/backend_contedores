@@ -3,8 +3,10 @@ package com.tp.contenedores.infrastructure.web.controllers;
 
 import com.tp.contenedores.application.useCases.CreateCamion;
 import com.tp.contenedores.application.useCases.QueryCamion;
+import com.tp.contenedores.application.useCases.UpdateCamion;
 import com.tp.contenedores.domain.models.Camion;
 import com.tp.contenedores.infrastructure.web.DTO.request.CreateCamionRequest;
+import com.tp.contenedores.infrastructure.web.DTO.request.UpdateCamionRequest;
 import lombok.AllArgsConstructor;
 import org.springframework.web.bind.annotation.*;
 
@@ -16,6 +18,7 @@ import java.util.List;
 public class CamionController {
     private final CreateCamion createCamion;
     private final QueryCamion queryCamion;
+    private final UpdateCamion updateCamion;
 
     @PostMapping() // POST http://localhost:3000/api/camion
     public Camion createNew(@RequestBody CreateCamionRequest request) {
@@ -31,6 +34,14 @@ public class CamionController {
                 request.getTransportistaId()
                 );
 
+    }
+
+    @PatchMapping()
+    public Camion update(@RequestBody UpdateCamionRequest req){
+        return  updateCamion.execute(req.getCamionId(), req.getTipoCamionId(),
+                req.getCapacidad_max_peso_ton(), req.getCapacidad_max_vol_lts(),
+                req.getConsumo_combustible_por_km_lts(), req.getCosto_base_km(),
+                req.getDisponible(), req.getTransportistaId());
     }
 
     @GetMapping()
