@@ -10,4 +10,5 @@ public class CreateTransportistaRequest {
     private String apellido;
     private String email;
     private String telefono;
+    private String userId;
 }
