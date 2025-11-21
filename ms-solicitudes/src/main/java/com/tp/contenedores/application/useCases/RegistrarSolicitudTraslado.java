@@ -16,7 +16,6 @@ import java.util.List;
 @AllArgsConstructor
 public class RegistrarSolicitudTraslado {
 
-    private final CreateContenedor createContenedor;
     private final QueryCliente queryCliente;
     private final QueryCiudades queryCiudades;
     private final ISolicitudRepository solicitudRepository;

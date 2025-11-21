@@ -5,7 +5,8 @@ import com.tp.contenedores.infrastructure.web.DTO.response.MSCamiones.TarifaBase
 
 public interface IMSCamionesAdapter {
     TarifaBaseResponse findTarifaBaseByParameters(Double pesoToneladas, Double volumenLts);
-    Boolean existsCamion(Integer camionId);
     TarifaBaseResponse findTarifaBaseById(Integer id);
     CamionResponse findCamionById(Integer id);
+    Boolean pasarCamionAOcupado(Integer camionId);
+    Boolean pasarCamionADisponible(Integer camionId);
 }

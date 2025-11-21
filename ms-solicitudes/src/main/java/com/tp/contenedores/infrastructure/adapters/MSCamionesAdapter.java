@@ -35,16 +35,6 @@ public class MSCamionesAdapter implements IMSCamionesAdapter {
     }
 
     @Override
-    public Boolean existsCamion(Integer camionId) {
-        try {
-            String url = String.format("%s/camion/exists/%s", msCamionesUrl, camionId);
-            return restTemplate.getForObject(url, Boolean.class);
-        }catch (RestClientException e) {
-            throw new RuntimeException("Error al consultar por camiones en MS-Camiones", e);
-        }
-    }
-
-    @Override
     public TarifaBaseResponse findTarifaBaseById(Integer id) {
         try {
             String url = String.format("%s/tarifa_base/%s", msCamionesUrl, id);
@@ -60,6 +50,28 @@ public class MSCamionesAdapter implements IMSCamionesAdapter {
             String url = String.format("%s/camion/%s", msCamionesUrl, id);
             return restTemplate.getForObject(url, CamionResponse.class);
         } catch (RestClientException e) {
+            throw new RuntimeException("Error al consultar camion en MS-Camiones", e);
+        }
+    }
+
+    @Override
+    public Boolean pasarCamionAOcupado(Integer camionId) {
+
+        try {
+            String url = String.format("%s/ocupar/%s", msCamionesUrl, camionId);
+            return restTemplate.getForObject(url, Boolean.class);
+        }catch (RestClientException e) {
+            throw new RuntimeException("Error al consultar camion en MS-Camiones", e);
+        }
+
+    }
+
+    @Override
+    public Boolean pasarCamionADisponible(Integer camionId) {
+        try {
+            String url = String.format("%s/liberar/%s", msCamionesUrl, camionId);
+            return restTemplate.getForObject(url, Boolean.class);
+        }catch (RestClientException e) {
             throw new RuntimeException("Error al consultar camion en MS-Camiones", e);
         }
     }

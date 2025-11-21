@@ -1,5 +1,6 @@
 package com.tp.contenedores.infrastructure.web;
 
+import com.tp.contenedores.domain.exceptions.InvalidEntityException;
 import com.tp.contenedores.domain.exceptions.NotFoundException;
 import com.tp.contenedores.domain.exceptions.NothingToUpdateException;
 import com.tp.contenedores.domain.exceptions.NullIdException;
@@ -35,6 +36,17 @@ public class GlobalExceptionHandler {
 
     @ExceptionHandler(NullIdException.class)
     public ResponseEntity<Map<String, Object>> handleNotFoundException(NullIdException ex) {
+        return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(Map.of(
+                "timestamp", LocalDateTime.now(),
+                "status", 400,
+                "error", "BAD REQUEST",
+                "message", ex.getMessage()
+        ));
+    }
+
+
+    @ExceptionHandler(InvalidEntityException.class)
+    public ResponseEntity<Map<String, Object>> handleNotFoundException(InvalidEntityException ex) {
         return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(Map.of(
                 "timestamp", LocalDateTime.now(),
                 "status", 400,
