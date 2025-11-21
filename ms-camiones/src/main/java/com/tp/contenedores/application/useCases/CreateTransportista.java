@@ -18,10 +18,11 @@ public class CreateTransportista {
                                  String nombre,
                                  String apellido,
                                  String email,
-                                 String telefono
+                                 String telefono,
+                                 String userId
                                  ) {
 
-        Transportista transportista = new Transportista(null, nombre, apellido, email, telefono);
+        Transportista transportista = new Transportista(null, nombre, apellido, email, telefono,userId);
 
         return this.transportistaRepository.createNew(transportista);
     }

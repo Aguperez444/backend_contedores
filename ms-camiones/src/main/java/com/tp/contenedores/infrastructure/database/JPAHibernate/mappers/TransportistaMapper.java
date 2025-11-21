@@ -15,7 +15,9 @@ public class TransportistaMapper {
                 transportista.getNombre(),
                 transportista.getApellido(),
                 transportista.getEmail(),
-                transportista.getTelefono());
+                transportista.getTelefono(),
+                transportista.getUserId()
+        );
     }
 
     public static TransportistaORM toORM(Transportista transportista) {
@@ -25,7 +27,8 @@ public class TransportistaMapper {
                 transportista.getNombre(),
                 transportista.getApellido(),
                 transportista.getEmail(),
-                transportista.getTelefono()
+                transportista.getTelefono(),
+                transportista.getUserId()
         );
     }
 }

@@ -22,8 +22,13 @@ public class TransportistaController {
     @PostMapping() // POST http://localhost:3000/api/transportista
     public Transportista createNew(@RequestBody CreateTransportistaRequest request) {
 
-        return this.createTransportista.execute(request.getNombre(), request.getApellido(),
-                                                request.getEmail(), request.getTelefono());
+        return this.createTransportista.execute(
+                request.getNombre(),
+                request.getApellido(),
+                request.getEmail(),
+                request.getTelefono(),
+                request.getUserId()
+        );
 
     }
 

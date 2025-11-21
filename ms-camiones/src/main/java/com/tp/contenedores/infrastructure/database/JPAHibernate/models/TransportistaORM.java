@@ -27,4 +27,7 @@ public class TransportistaORM {
 
     @Column(name = "telefono")
     private String telefono;
+
+    @Column(name = "userId")
+    private String userId;
 }
