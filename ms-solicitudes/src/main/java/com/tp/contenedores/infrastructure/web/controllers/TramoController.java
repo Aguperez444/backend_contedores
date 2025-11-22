@@ -1,29 +1,29 @@
 package com.tp.contenedores.infrastructure.web.controllers;
 
 import com.tp.contenedores.application.useCases.AsignarCamionATramo;
+import com.tp.contenedores.application.useCases.QueryTramo;
 import com.tp.contenedores.application.useCases.RegistrarFinTramo;
 import com.tp.contenedores.application.useCases.RegistrarInicioTramo;
 import com.tp.contenedores.domain.models.Tramo;
 import com.tp.contenedores.infrastructure.web.DTO.request.AsignarCamionRequest;
 import com.tp.contenedores.infrastructure.web.DTO.request.EstadoTramoRequest;
+import lombok.AllArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
+
 @RestController
+@AllArgsConstructor
 @RequestMapping("/api/solicitudes/tramos")
 public class TramoController {
 
     private final RegistrarInicioTramo registrarInicioTramo;
     private final RegistrarFinTramo registrarFinTramo;
     private final AsignarCamionATramo asignarCamionATramo;
+    private final QueryTramo queryTramo;
 
-    public TramoController(RegistrarInicioTramo registrarInicioTramo,
-                          RegistrarFinTramo registrarFinTramo,
-                          AsignarCamionATramo asignarCamionATramo) {
-        this.registrarInicioTramo = registrarInicioTramo;
-        this.registrarFinTramo = registrarFinTramo;
-        this.asignarCamionATramo = asignarCamionATramo;
-    }
+
 
     @PutMapping("/inicio/{idSolicitud}/{idTramo}")
     public ResponseEntity<Tramo> iniciarTramo(@PathVariable Integer idTramo, @PathVariable Integer idSolicitud){
@@ -43,5 +43,10 @@ public class TramoController {
     public ResponseEntity<Tramo> asignarCamion(@RequestBody AsignarCamionRequest req){
         Tramo tramoActualizado = asignarCamionATramo.execute(req.getSolicitudId(),req.getTramoId(), req.getCamionId());
         return ResponseEntity.ok(tramoActualizado);
+    }
+
+    @GetMapping("/solicitud/{idSolicitud}")
+    public List<Tramo> getTramosBySolicitudId(@PathVariable Integer idSolicitud){
+        return queryTramo.getTramosBySolicitud(idSolicitud);
     }
 }

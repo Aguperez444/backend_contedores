@@ -1,4 +1,4 @@
-version: "3.9"
+#version: "3.9"
 
 name: contenedores-stack
 
@@ -34,8 +34,9 @@ services:
     volumes:
       - ./database:/app/database
     environment:
+      - SPRING_PROFILES_ACTIVE=docker
       # Point SQLite to a shared volume inside the container
-      - SPRING_DATASOURCE_URL=jdbc:sqlite:/app/database/BDD_BACKEND
+      - SPRING_DATASOURCE_URL=jdbc:sqlite:/app/database/BDD_SOLICITUDES.db
       - SPRING_DATASOURCE_DRIVER_CLASS_NAME=org.sqlite.JDBC
     depends_on:
       keycloak:
@@ -50,7 +51,8 @@ services:
     volumes:
       - ./database:/app/database
     environment:
-      - SPRING_DATASOURCE_URL=jdbc:sqlite:/app/database/BDD_BACKEND
+      - SPRING_PROFILES_ACTIVE=docker
+      - SPRING_DATASOURCE_URL=jdbc:sqlite:/app/database/BDD_CAMIONES.db
       - SPRING_DATASOURCE_DRIVER_CLASS_NAME=org.sqlite.JDBC
 
     depends_on:

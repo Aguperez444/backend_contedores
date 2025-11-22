@@ -1,28 +1,27 @@
 package com.tp.contenedores.infrastructure.web.controllers;
 
 import com.tp.contenedores.application.useCases.AsignarRutaASolicitud;
+import com.tp.contenedores.application.useCases.QuerySolicitud;
 import com.tp.contenedores.application.useCases.RegistrarSolicitudTraslado;
 import com.tp.contenedores.domain.models.Ruta;
 import com.tp.contenedores.domain.models.Solicitud;
 import com.tp.contenedores.infrastructure.web.DTO.Mappers.RutaDTOMapper;
 import com.tp.contenedores.infrastructure.web.DTO.request.AsignarRutaASolicitudRequest;
 import com.tp.contenedores.infrastructure.web.DTO.request.CreateSolicitudRequest;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import lombok.AllArgsConstructor;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
 
 @RestController
+@AllArgsConstructor
 @RequestMapping("/api/solicitudes/solicitud")
 public class SolicitudController {
 
     private final RegistrarSolicitudTraslado registrarSolicitudTraslado;
     private final AsignarRutaASolicitud asignarRutaASolicitud;
+    private final QuerySolicitud querySolicitud;
 
-    public SolicitudController(RegistrarSolicitudTraslado registrarSolicitudTraslado, AsignarRutaASolicitud asignarRutaASolicitud) {
-        this.registrarSolicitudTraslado = registrarSolicitudTraslado;
-        this.asignarRutaASolicitud = asignarRutaASolicitud;
-    }
 
     @PostMapping()
     public Solicitud createNewSolicitud(@RequestBody CreateSolicitudRequest request){
@@ -54,4 +53,15 @@ public class SolicitudController {
 
         return asignarRutaASolicitud.execute(request.getSolicitudId(), ruta);
     }
+
+    @GetMapping()
+    public List<Solicitud> getAllSolicitud(){
+        return querySolicitud.getAll();
+    }
+
+    @GetMapping("/{id}")
+    public Solicitud getSolicitudById(@PathVariable Integer id){
+        return querySolicitud.findById(id);
+    }
+
 }

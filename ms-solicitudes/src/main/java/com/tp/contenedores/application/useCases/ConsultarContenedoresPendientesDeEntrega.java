@@ -8,6 +8,7 @@ import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.List;
 
 @Service
@@ -47,6 +48,9 @@ public class ConsultarContenedoresPendientesDeEntrega {
             Ruta rutaDelContenedor = solicitudDelContenedor.getRuta();
 
             List<Tramo> tramos = rutaDelContenedor.getTramos();
+
+            // asegurarnos que los tramos están ordenados correctamente
+            tramos.sort(Comparator.comparingInt(Tramo::getOrden));
 
             for (Tramo tramo : tramos) {
                 //buscamos el tramo que estaría en curso o proximo pendiente

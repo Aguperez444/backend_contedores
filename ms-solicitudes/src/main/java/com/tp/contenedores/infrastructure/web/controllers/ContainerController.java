@@ -21,8 +21,8 @@ public class ContainerController {
     private final DeleteContenedor deleteContenedor;
     private final ConsultarContenedoresPendientesDeEntrega consultarContenedoresPendientesDeEntrega;
 
-    @GetMapping("/state")
-    public String getEstado(@RequestParam Integer contenedorId) {
+    @GetMapping("/state/{contenedorId}")
+    public String getEstado(@PathVariable Integer contenedorId) {
         return consultarEstadoContenedor.getEstado(contenedorId);
     }
 

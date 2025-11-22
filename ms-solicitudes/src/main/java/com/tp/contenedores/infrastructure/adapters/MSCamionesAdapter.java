@@ -5,6 +5,7 @@ import com.tp.contenedores.infrastructure.web.DTO.response.MSCamiones.CamionResp
 import com.tp.contenedores.infrastructure.web.DTO.response.MSCamiones.TarifaBaseResponse;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.web.client.RestTemplateBuilder;
+import org.springframework.http.HttpMethod;
 import org.springframework.stereotype.Service;
 import org.springframework.web.client.RestClientException;
 import org.springframework.web.client.RestTemplate;
@@ -50,7 +51,7 @@ public class MSCamionesAdapter implements IMSCamionesAdapter {
             String url = String.format("%s/camion/%s", msCamionesUrl, id);
             return restTemplate.getForObject(url, CamionResponse.class);
         } catch (RestClientException e) {
-            throw new RuntimeException("Error al consultar camion en MS-Camiones", e);
+            throw new RuntimeException("Error al buscar camion por ID en MS-Camiones", e);
         }
     }
 
@@ -58,10 +59,10 @@ public class MSCamionesAdapter implements IMSCamionesAdapter {
     public Boolean pasarCamionAOcupado(Integer camionId) {
 
         try {
-            String url = String.format("%s/ocupar/%s", msCamionesUrl, camionId);
-            return restTemplate.getForObject(url, Boolean.class);
+            String url = String.format("%s/camion/ocupar/%s", msCamionesUrl, camionId);
+            return restTemplate.exchange(url, HttpMethod.PATCH, null, Boolean.class).getBody();
         }catch (RestClientException e) {
-            throw new RuntimeException("Error al consultar camion en MS-Camiones", e);
+            throw new RuntimeException("Error al ocupar camion en MS-Camiones", e);
         }
 
     }
@@ -69,10 +70,10 @@ public class MSCamionesAdapter implements IMSCamionesAdapter {
     @Override
     public Boolean pasarCamionADisponible(Integer camionId) {
         try {
-            String url = String.format("%s/liberar/%s", msCamionesUrl, camionId);
-            return restTemplate.getForObject(url, Boolean.class);
+            String url = String.format("%s/camion/liberar/%s", msCamionesUrl, camionId);
+            return restTemplate.exchange(url, HttpMethod.PATCH, null, Boolean.class).getBody();
         }catch (RestClientException e) {
-            throw new RuntimeException("Error al consultar camion en MS-Camiones", e);
+            throw new RuntimeException("Error al ocupar camion en MS-Camiones", e);
         }
     }
 
