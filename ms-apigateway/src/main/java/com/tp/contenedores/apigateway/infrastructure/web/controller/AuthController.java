@@ -13,6 +13,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.net.URI; // import para leer Location
 
 @RestController
 @RequestMapping("/auth")
@@ -48,6 +49,7 @@ public class AuthController {
         try {
             String username = registerDTO.getUsername();
             String password = registerDTO.getPassword();
+            String role = registerDTO.getRole();
             String token = keycloakService.getAdminToken();
 
             if (token == null || token.isEmpty()) {
@@ -79,6 +81,57 @@ public class AuthController {
             ResponseEntity<String> response = restTemplate.postForEntity(url, request, String.class);
 
             if (response.getStatusCode().is2xxSuccessful()) {
+                // Extraer userId desde el header Location
+                String userId = null;
+                URI location = response.getHeaders().getLocation();
+                if (location != null) {
+                    String path = location.getPath();
+                    int idx = path.lastIndexOf('/');
+                    if (idx != -1 && idx + 1 < path.length()) {
+                        userId = path.substring(idx + 1);
+                    }
+                } else {
+                    List<String> locs = response.getHeaders().get("Location");
+                    if (locs != null && !locs.isEmpty()) {
+                        String path = locs.get(0);
+                        int idx = path.lastIndexOf('/');
+                        if (idx != -1 && idx + 1 < path.length()) {
+                            userId = path.substring(idx + 1);
+                        }
+                    }
+                }
+
+                // Si hay rol solicitado, asignarlo
+                if (userId != null && role != null && !role.isBlank()) {
+                    try {
+                        // Buscar representación del rol
+                        String roleUrl = "http://keycloak:8080/admin/realms/TPBackend/roles/" + role;
+                        HttpEntity<Void> roleReq = new HttpEntity<>(headers);
+                        ResponseEntity<Map> roleResp = restTemplate.exchange(roleUrl, HttpMethod.GET, roleReq, Map.class);
+                        Map roleRep = roleResp.getBody();
+                        if (roleRep == null || roleRep.get("id") == null || roleRep.get("name") == null) {
+                            return ResponseEntity.status(HttpStatus.BAD_REQUEST)
+                                    .body(Map.of("error", "Rol inválido", "details", "No se pudo obtener la representación del rol: " + role));
+                        }
+                        // Asignar rol al usuario (realm level)
+                        String mappingUrl = "http://keycloak:8080/admin/realms/TPBackend/users/" + userId + "/role-mappings/realm";
+                        List<Map<String, Object>> roles = new ArrayList<>();
+                        Map<String, Object> roleBody = new HashMap<>();
+                        roleBody.put("id", roleRep.get("id"));
+                        roleBody.put("name", roleRep.get("name"));
+                        roles.add(roleBody);
+
+                        HttpEntity<List<Map<String, Object>>> mapReq = new HttpEntity<>(roles, headers);
+                        restTemplate.postForEntity(mappingUrl, mapReq, Void.class);
+
+                        return ResponseEntity.status(HttpStatus.CREATED)
+                                .body(Map.of("message", "Usuario creado y rol asignado", "username", username, "role", role));
+                    } catch (HttpClientErrorException.NotFound nf) {
+                        return ResponseEntity.status(HttpStatus.BAD_REQUEST)
+                                .body(Map.of("error", "Rol no encontrado", "role", role));
+                    }
+                }
+
                 return ResponseEntity.status(HttpStatus.CREATED)
                         .body(Map.of("message", "Usuario creado exitosamente", "username", username));
             } else {
