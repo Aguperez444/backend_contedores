@@ -17,12 +17,12 @@ public class KeycloakService {
     }
 
     public String getAdminToken() {
-        String url = "http://localhost:8081/realms/TPBackend/protocol/openid-connect/token";
+        String url = "http://keycloak:8080/realms/TPBackend/protocol/openid-connect/token";
 
         MultiValueMap<String, String> body = new LinkedMultiValueMap<>();
         body.add("grant_type", "client_credentials");
-        body.add("client_id", "backend-spring");
-        body.add("client_secret", "ZNZzkNfP8Ewwpt1lLJVQvx72NUwXmL02");
+        body.add("client_id", "api-gateway");
+        body.add("client_secret", "api-gateway-secret");
 
         Map<String, Object> response = restTemplate.postForObject(url, body, Map.class);
 

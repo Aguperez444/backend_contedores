@@ -1,0 +1,69 @@
+{
+  "realm": "TPBackend",
+  "enabled": true,
+  "registrationAllowed": false,
+  "loginWithEmailAllowed": false,
+  "registrationEmailAsUsername": false,
+  "verifyEmail": false,
+  "duplicateEmailsAllowed": false,
+  "resetPasswordAllowed": true,
+  "editUsernameAllowed": true,
+  "accountTheme": "keycloak",
+  "adminTheme": "keycloak",
+  "emailTheme": "keycloak",
+  "requiredActions": [],
+  "roles": {
+    "realm": [
+      {"name": "CLIENTE"},
+      {"name": "OPERADOR"},
+      {"name": "TRANSPORTISTA"}
+    ]
+  },
+  "clients": [
+    {
+      "clientId": "api-gateway",
+      "rootUrl": "http://localhost:8080",
+      "redirectUris": ["http://localhost:8080/*"],
+      "webOrigins": ["+"],
+      "publicClient": false,
+      "secret": "api-gateway-secret",
+      "protocol": "openid-connect",
+      "standardFlowEnabled": true,
+      "directAccessGrantsEnabled": true,
+      "serviceAccountsEnabled": true,
+      "fullScopeAllowed": true,
+      "attributes": {
+        "pkce.code.challenge.method": "S256"
+      }
+    }
+  ],
+  "users": [
+    {
+      "username": "service-account-api-gateway",
+      "enabled": true,
+      "serviceAccountClientId": "api-gateway",
+      "emailVerified": true,
+      "clientRoles": {
+        "realm-management": [
+          "realm-admin",
+          "manage-realm",
+          "manage-users",
+          "view-users",
+          "query-users",
+          "manage-clients",
+          "view-clients",
+          "query-clients",
+          "create-client",
+          "manage-events",
+          "view-events",
+          "manage-identity-providers",
+          "view-identity-providers",
+          "manage-authorization",
+          "view-authorization",
+          "impersonation",
+          "view-realm"
+        ]
+      }
+    }
+  ]
+}

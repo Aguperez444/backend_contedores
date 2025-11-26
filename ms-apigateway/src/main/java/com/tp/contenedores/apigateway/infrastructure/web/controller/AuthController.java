@@ -30,12 +30,12 @@ public class AuthController {
     public Map<String, Object> login(@RequestParam String username,
                                      @RequestParam String password) {
 
-        String url = "http://localhost:8081/realms/TPBackend/protocol/openid-connect/token";
+        String url = "http://keycloak:8080/realms/TPBackend/protocol/openid-connect/token";
 
         MultiValueMap<String, String> body = new LinkedMultiValueMap<>();
         body.add("grant_type", "password");
-        body.add("client_id", "backend-spring");
-        body.add("client_secret", "ZNZzkNfP8Ewwpt1lLJVQvx72NUwXmL02");
+        body.add("client_id", "api-gateway");
+        body.add("client_secret", "api-gateway-secret");
         body.add("username", username);
         body.add("password", password);
 
@@ -55,12 +55,12 @@ public class AuthController {
                         .body(Map.of("error", "No se pudo obtener el token de administrador"));
             }
 
-            String url = "http://localhost:8081/admin/realms/TPBackend/users";
+            String url = "http://keycloak:8080/admin/realms/TPBackend/users";
 
             Map<String, Object> user = new HashMap<>();
             user.put("username", username);
             user.put("enabled", true);
-            user.put("emailVerified", true);
+            user.put("emailVerified", false);
 
             Map<String, Object> cred = new HashMap<>();
             cred.put("type", "password");
