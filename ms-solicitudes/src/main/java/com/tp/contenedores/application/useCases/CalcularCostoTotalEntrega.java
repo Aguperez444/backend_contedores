@@ -4,6 +4,8 @@ import com.tp.contenedores.application.ports.ISolicitudRepository;
 import com.tp.contenedores.domain.exceptions.SolicitudNotFoundException;
 import com.tp.contenedores.domain.models.*;
 import lombok.AllArgsConstructor;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -14,6 +16,8 @@ import java.util.List;
 @AllArgsConstructor
 public class CalcularCostoTotalEntrega {
     private final ISolicitudRepository solicitudRepository;
+    private static final Logger log =
+            LoggerFactory.getLogger(CalcularCostoTotalEntrega.class);
 
     /*
     Calcular el costo total de la entrega, incluyendo:
@@ -26,48 +30,60 @@ public class CalcularCostoTotalEntrega {
 
     @Transactional
     public Double execute (Integer solicitudId){
+        log.info("Iniciando CalcularCostoTotalEntrega para solicitud id: {}", solicitudId);
 
-        //Busco la solicitud con el id
-        Solicitud solicitud = solicitudRepository.findById(solicitudId).orElseThrow(() -> new SolicitudNotFoundException(solicitudId));
+        try {
+            //Busco la solicitud con el id
+            Solicitud solicitud = solicitudRepository.findById(solicitudId).orElseThrow(() -> new SolicitudNotFoundException(solicitudId));
+            log.info("Solicitud encontrada. Calculando costo para ruta con {} tramos",
+                    solicitud.getRuta() != null && solicitud.getRuta().getTramos() != null ?
+                            solicitud.getRuta().getTramos().size() : 0);
 
-        // Calculamos el costo total de la entrega
-        Double costoTotal = calculateCostoRealRuta(solicitud);
+            // Calculamos el costo total de la entrega
+            Double costoTotal = calculateCostoRealRuta(solicitud);
+            log.info("Costo total calculado: ${}", costoTotal);
 
-        // asignamos el costo a la ruta
-        solicitud.getRuta().setCostoReal(costoTotal);
+            // asignamos el costo a la ruta
+            solicitud.getRuta().setCostoReal(costoTotal);
 
-        // asignamos el costo a la solicitud // TODO revisar esto?, no creo que esté bien que la solicitud
-        // TODO tenga duplicado el costo de la ruta, pero anda a saber.
-        solicitud.setCostoReal(costoTotal);
+            // asignamos el costo a la solicitud // TODO revisar esto?, no creo que esté bien que la solicitud
+            // TODO tenga duplicado el costo de la ruta, pero anda a saber.
+            solicitud.setCostoReal(costoTotal);
+            log.info("Costo asignado a la ruta y solicitud");
 
+            // realizar el cambio de estado para la solicitud, indicando que está entregada
+            List<CambioEstadoSolicitud> cambiosEstado = solicitud.getCambioEstadoSolicitud();
 
-        // realizar el cambio de estado para la solicitud, indicando que está entregada
-        List<CambioEstadoSolicitud> cambiosEstado = solicitud.getCambioEstadoSolicitud();
-
-        for (CambioEstadoSolicitud cambioEstado : cambiosEstado) {
-            if (cambioEstado.getFechaFin() == null){
-                cambioEstado.setFechaFin(new Date());
+            for (CambioEstadoSolicitud cambioEstado : cambiosEstado) {
+                if (cambioEstado.getFechaFin() == null){
+                    cambioEstado.setFechaFin(new Date());
+                }
             }
+
+            // crear el cambioEstado indicando que esta solicitud está entregada
+            EstadoSolicitud estado_entregada = EstadoSolicitud.entregada;
+            CambioEstadoSolicitud cambioEstado = new CambioEstadoSolicitud(null, new Date(), null, estado_entregada);
+
+            // añadir el cambioEstado a la lista de cambios de estado
+            cambiosEstado.add(cambioEstado);
+
+            // actualizar la lista de cambios de estado de la solicitud
+            solicitud.setCambioEstadoSolicitud(cambiosEstado);
+            log.info("Estado de la solicitud cambiado a ENTREGADA");
+
+            // actualizar la solicitud y tod_o lo que arrastre
+            solicitudRepository.update(solicitud);
+            log.info("Solicitud actualizada correctamente con costo final: ${}", costoTotal);
+
+            return costoTotal;
+        } catch (Exception e) {
+            log.error("Error inesperado calculando costo total de entrega ", e);
+            throw e;
         }
-
-        // crear el cambioEstado indicando que esta solicitud está entregada
-        EstadoSolicitud estado_entregada = EstadoSolicitud.entregada;
-        CambioEstadoSolicitud cambioEstado = new CambioEstadoSolicitud(null, new Date(), null, estado_entregada);
-
-        // añadir el cambioEstado a la lista de cambios de estado
-        cambiosEstado.add(cambioEstado);
-
-        // actualizar la lista de cambios de estado de la solicitud
-        solicitud.setCambioEstadoSolicitud(cambiosEstado);
-
-        // actualizar la solicitud y tod_o lo que arrastre
-        solicitudRepository.update(solicitud);
-
-
-        return costoTotal;
     }
 
     private Double calculateCostoRealRuta(Solicitud solicitud){
+        log.info("Iniciando cálculo detallado de costos de ruta");
 
         Ruta ruta = solicitud.getRuta();
 
@@ -78,16 +94,18 @@ public class CalcularCostoTotalEntrega {
         for (int i=0; i < tramos.size(); i++) {
             Tramo tramoActual = tramos.get(i);
 
-
             // sumar el costo real de cada tramo, esto implica, el costo por el recorrido real de cada tramo,
             // el costo de la tarifa base basándose en el peso y volumen del contenedor y el costo por gestion
             // de cada tramo
-            costoTotal += tramoActual.getCostoReal();
+            Double costoTramo = tramoActual.getCostoReal();
+            log.info("Tramo {}: costo del tramo = ${}", i + 1, costoTramo);
+            costoTotal += costoTramo;
 
             // ahora toca calcular el costo por las estadías en los depósitos
 
             // si estamos en el primer tramo entonces no tiene sentido intentar calcular un tiempo de estadía
             if (i==0){
+                log.info("Tramo {}: primer tramo, sin estadía en depósito", i + 1);
                 costoTotal += 0;
             }
             else{
@@ -98,10 +116,15 @@ public class CalcularCostoTotalEntrega {
                 long horasTranscurridas = getHorasTranscurridas(tramoAnterior, tramoActual);
 
                 // acumulamos el costo de la estadía en ese depósito
-                costoTotal += horasTranscurridas * costoEstadiaPorHora;
+                double costoEstadia = horasTranscurridas * costoEstadiaPorHora;
+                log.info("Tramo {}: estadía en depósito = {} horas x ${}/hora = ${}",
+                        i + 1, horasTranscurridas, costoEstadiaPorHora, costoEstadia);
+                costoTotal += costoEstadia;
             }
+            log.info("Tramo {}: costo acumulado hasta ahora = ${}", i + 1, costoTotal);
         }
-            return costoTotal;
+        log.info("Cálculo de ruta finalizado. Costo total de todos los tramos y estadías: ${}", costoTotal);
+        return costoTotal;
 
     }
 

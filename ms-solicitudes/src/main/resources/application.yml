@@ -4,3 +4,12 @@ spring:
       resourceserver:
         jwt:
           issuer-uri: http://localhost:8080/realms/TPBackend
+  application:
+    name: ms-solicitudes
+
+logging:
+  level:
+    root: INFO
+
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} %-5level [%thread] %logger{36} - %msg%n"
