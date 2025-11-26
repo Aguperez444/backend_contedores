@@ -3,7 +3,9 @@ spring:
     oauth2:
       resourceserver:
         jwt:
-          issuer-uri: http://localhost:8080/realms/TPBackend
+          issuer-uri: http://keycloak:8080/realms/TPBackend
+
+
   application:
     name: ms-solicitudes
 
@@ -13,3 +15,4 @@ logging:
 
   pattern:
     console: "%d{yyyy-MM-dd HH:mm:ss} %-5level [%thread] %logger{36} - %msg%n"
+

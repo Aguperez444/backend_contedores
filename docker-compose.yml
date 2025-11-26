@@ -9,16 +9,21 @@ networks:
 volumes:
   sqlite_data:
     driver: local
+  keycloak_data:
+    driver: local
 
 services:
   keycloak:
     image: quay.io/keycloak/keycloak:24.0
-    command: start-dev
+    command: start-dev --import-realm
     environment:
       - KEYCLOAK_ADMIN=admin
       - KEYCLOAK_ADMIN_PASSWORD=admin
     ports:
       - "8081:8080" # Host 8081 -> Container 8080
+    volumes:
+      - ./keycloak/realms:/opt/keycloak/data/import
+      - keycloak_data:/opt/keycloak/data
     healthcheck:
       test: ["CMD", "bash", "-c", "bash -c '</dev/tcp/localhost/8080' || exit 1"]
       interval: 10s
